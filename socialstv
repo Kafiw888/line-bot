@@ -1,0 +1,3733 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social STV Internal Portfolio</title>
+  <style>
+:root{
+  --ink:#172033;
+  --muted:#667085;
+  --line:rgba(23,32,51,
+.14);
+  --glass:rgba(255,255,255,
+.76);
+  --blue:#1f68d6;
+  --green:#0f8f73;
+  --rose:#b23a5b;
+  --gold:#b47b20;
+  --dark:#111827;
+  --danger:#b42318;
+  --shadow:0 24px 70px rgba(25,38,64,
+.16)}
+*{
+  box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Segoe UI",Tahoma,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,rgba(31,104,214,
+.16),rgba(15,143,115,
+.11),rgba(178,58,91,
+.09)),#eef4fb}
+button,input,select,textarea{
+  font:inherit}
+button{
+  cursor:pointer}
+.hidden{
+  display:none!important}
+.glass{
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,
+.75);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(22px)}
+.muted{
+  color:var(--muted)}
+.eyebrow{
+  margin:0 0 4px;
+  color:var(--blue);
+  font-size:12px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0}
+h1,h2,h3,p{
+  margin-top:0}
+h1{
+  font-size:clamp(26px,3vw,38px);
+  line-height:1.12}
+h2{
+  font-size:22px}
+input,select,textarea{
+  width:100%;
+  min-height:42px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 12px;
+  background:rgba(255,255,255,
+.86);
+  outline:none}
+textarea{
+  resize:vertical}
+.primary,
+.secondary,
+.ghost,
+.danger,
+.mini{
+  border:0;
+  border-radius:14px;
+  min-height:40px;
+  padding:10px 14px;
+  font-weight:800}
+.primary{
+  color:#fff;
+  background:linear-gradient(135deg,var(--blue),#134ea8)}
+.secondary{
+  color:var(--blue);
+  background:rgba(31,104,214,
+.12)}
+.ghost{
+  color:var(--ink);
+  background:rgba(255,255,255,
+.72);
+  border:1px solid var(--line)}
+.danger{
+  color:#fff;
+  background:var(--danger)}
+.mini{
+  min-height:32px;
+  padding:6px 10px;
+  border-radius:10px;
+  background:#eef2ff;
+  color:#3730a3}
+.login{
+  position:relative;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  overflow:hidden;
+  background:var(--login-bg-base,#eef4fb)}
+.login:before{
+  content:"";
+  position:absolute;
+  inset:-24px;
+  background:var(--login-bg-layer,linear-gradient(135deg,rgba(31,104,214,.16),rgba(15,143,115,.11),rgba(178,58,91,.09)));
+  background-size:cover;
+  background-position:center;
+  opacity:var(--login-bg-opacity,.95);
+  filter:blur(var(--login-bg-blur,0px));
+  transform:scale(1.04)}
+.login:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,var(--login-bg-wash,.16))}
+.login-card{
+  position:relative;
+  z-index:1;
+  width:min(440px,100%);
+  padding:32px;
+  border-radius:28px;
+  background:rgba(255,255,255,var(--login-card-alpha,.76))}
+.badge{
+  display:grid;
+  place-items:center;
+  width:64px;
+  height:64px;
+  border-radius:18px;
+  color:#fff;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  box-shadow:0 14px 32px rgba(31,104,214,
+.28)}
+.badge img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:16px;
+  background:#fff;
+  padding:6px}
+label{
+  display:grid;
+  gap:8px;
+  font-weight:700;
+  color:#344054}
+label span{
+  font-size:13px}
+.remember-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800}
+.remember-row input{
+  width:18px;
+  height:18px}
+.remember-row span{
+  font-size:13px}
+.password-box{
+  position:relative;
+  display:grid}
+.password-box input{
+  padding-right:52px}
+.password-box button{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  min-height:36px;
+  width:38px;
+  border-radius:12px;
+  padding:0;
+  background:#f8fafc;
+  color:#344054}
+.stack{
+  display:grid;
+  gap:15px}
+.app{
+  width:min(1180px,calc(100% - 28px));
+  margin:auto;
+  padding:18px 0 40px}
+.topbar{
+  position:sticky;
+  top:12px;
+  z-index:8;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:14px;
+  border-radius:24px}
+.brand,
+.actions,
+.section-head,
+.row{
+  display:flex;
+  align-items:center;
+  gap:14px}
+.actions{
+  flex-wrap:wrap;
+  justify-content:flex-end}
+.brand h1{
+  margin:0;
+  font-size:20px}
+.hero{
+  position:relative;
+  min-height:276px;
+  margin:18px 0;
+  overflow:hidden;
+  border-radius:30px;
+  background:linear-gradient(135deg,#d9e9ff,#f7fbff 45%,#ccefe6);
+  background-size:cover;
+  background-position:center}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(7,18,35,.26),rgba(7,18,35,.02) 52%,rgba(7,18,35,.06));
+  pointer-events:none}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  width:min(720px,92%);
+  padding:38px;
+  color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,
+.24)}
+.hero-copy .eyebrow{
+  color:#dcecff}
+.hero-copy h2{
+  font-size:clamp(28px,4vw,46px)}
+.toolbar{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(160px,240px) auto auto;
+  gap:12px;
+  margin:18px 0;
+  padding:14px;
+  border-radius:22px;
+  align-items:end}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px}
+.menu-card,
+.panel,
+.doc-card,
+.folder-card,
+.admin-card{
+  border:1px solid rgba(255,255,255,
+.75);
+  border-radius:18px;
+  background:rgba(255,255,255,
+.78);
+  box-shadow:0 12px 34px rgba(25,38,64,
+.1)}
+.menu-card{
+  overflow:hidden;
+  padding:0;
+  text-align:left}
+.menu-card.active{
+  outline:3px solid rgba(31,104,214,
+.22)}
+.menu-cover{
+  height:116px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:34px;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--blue),var(--green));
+  background-size:cover;
+  background-position:center}
+.menu-cover span{
+  text-shadow:0 2px 12px rgba(15,23,42,.35)}
+.menu-body,
+.doc-card,
+.folder-card,
+.admin-card{
+  padding:14px}
+.content-grid{
+  display:grid;
+  grid-template-columns:.82fr 1.18fr;
+  gap:16px;
+  margin-top:16px}
+.panel{
+  padding:18px;
+  border-radius:24px}
+.section-head{
+  justify-content:space-between;
+  margin-bottom:14px}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:30px;
+  padding:4px 10px;
+  border-radius:999px;
+  color:var(--green);
+  background:rgba(15,143,115,
+.12);
+  font-weight:900}
+.list{
+  display:grid;
+  gap:12px}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:13px}
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:4px 8px;
+  border-radius:999px;
+  background:rgba(180,123,32,
+.14);
+  color:#7a4b09;
+  font-weight:800;
+  font-size:12px}
+.admin{
+  display:grid;
+  grid-template-columns:292px minmax(0,1fr);
+  height:100vh;
+  min-height:100vh;
+  overflow:hidden;
+  background:#f4f6f9;
+  color:#172033}
+.sidebar{
+  background:rgba(15,23,42,
+.97);
+  color:#d1d5db;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  min-height:0;
+  overflow:hidden}
+.side-head{
+  padding:18px;
+  border-bottom:1px solid rgba(255,255,255,
+.08);
+  display:flex;
+  gap:12px;
+  align-items:center}
+.side-user{
+  padding:14px 18px;
+  border-bottom:1px solid rgba(255,255,255,
+.08);
+  background:rgba(255,255,255,
+.04)}
+.side-nav{
+  flex:1;
+  min-height:0;
+  padding:12px;
+  display:grid;
+  gap:6px;
+  overflow:auto}
+.side-nav button{
+  width:100%;
+  border:0;
+  text-align:left;
+  border-radius:12px;
+  padding:11px 12px;
+  color:#d1d5db;
+  background:transparent;
+  font-weight:700}
+.side-nav button:hover,
+.side-nav button.active{
+  background:rgba(79,70,229,
+.26);
+  color:#fff}
+.side-label{
+  padding:14px 12px 4px;
+  color:#94a3b8;
+  font-size:11px;
+  font-weight:900;
+  text-transform:uppercase}
+.admin-main{
+  min-width:0;
+  height:100vh;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column}
+.admin-top{
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 20px;
+  background:rgba(255,255,255,
+.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #e5e7eb}
+.admin-page{
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  padding:20px}
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:16px}
+.kpi{
+  padding:16px;
+  border-radius:18px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  box-shadow:0 10px 26px rgba(15,23,42,
+.06)}
+.kpi strong{
+  font-size:28px}
+.admin-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px}
+.wide{
+  grid-column:1/-1}
+.table-wrap{
+  overflow:auto;
+  border-radius:16px;
+  border:1px solid #e5e7eb;
+  background:#fff}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:780px}
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eef2f7;
+  text-align:left;
+  font-size:14px;
+  vertical-align:top}
+th{
+  background:#f8fafc;
+  color:#475569;
+  font-size:12px;
+  text-transform:uppercase}
+.progress{
+  height:10px;
+  border-radius:999px;
+  background:#e5e7eb;
+  overflow:hidden}
+.bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--green))}
+.subgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px}
+.subcard{
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:#fff;
+  padding:12px}
+.admin-tools{
+  display:grid;
+  grid-template-columns:1fr 180px 180px auto;
+  gap:10px;
+  margin:12px 0}
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  display:grid;
+  place-items:center;
+  background:rgba(15,23,42,
+.42);
+  padding:18px}
+.modal-card{
+  width:min(760px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:22px;
+  border-radius:26px}
+.welcome-popup{
+  position:fixed;
+  inset:0;
+  z-index:45;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:rgba(15,23,42,.52);
+  backdrop-filter:blur(8px)}
+.welcome-card{
+  width:min(560px,100%);
+  max-height:90vh;
+  overflow:hidden;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 32px 90px rgba(15,23,42,.32)}
+.welcome-head{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  height:48px;
+  padding:6px;
+  background:#2f3340}
+.welcome-head button{
+  border:0;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  color:#fff;
+  background:transparent;
+  font-size:26px}
+.welcome-body{
+  display:block;
+  background:#f8fafc}
+.welcome-body img{
+  display:block;
+  width:100%;
+  max-height:calc(90vh - 48px);
+  object-fit:contain;
+  background:#fff}
+.login-preview{
+  position:relative;
+  min-height:280px;
+  overflow:hidden;
+  border-radius:22px;
+  background:var(--preview-bg-base,#eef4fb);
+  border:1px solid rgba(255,255,255,.7)}
+.login-preview:before{
+  content:"";
+  position:absolute;
+  inset:-22px;
+  background:var(--preview-bg-layer,linear-gradient(135deg,rgba(31,104,214,.16),rgba(15,143,115,.11),rgba(178,58,91,.09)));
+  background-size:cover;
+  background-position:center;
+  opacity:var(--preview-bg-opacity,.95);
+  filter:blur(var(--preview-bg-blur,0px));
+  transform:scale(1.05)}
+.login-preview:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(255,255,255,var(--preview-bg-wash,.16))}
+.preview-login-card{
+  position:relative;
+  z-index:1;
+  width:min(300px,82%);
+  margin:28px auto;
+  padding:22px;
+  border-radius:22px;
+  background:rgba(255,255,255,var(--preview-card-alpha,.76));
+  border:1px solid rgba(255,255,255,.76);
+  box-shadow:0 16px 45px rgba(25,38,64,.16)}
+.preview-line{
+  height:12px;
+  border-radius:999px;
+  background:rgba(31,104,214,.2);
+  margin:10px 0}
+.popup-preview{
+  display:grid;
+  gap:10px}
+.popup-preview-frame{
+  border-radius:16px;
+  overflow:hidden;
+  background:#eef2f7;
+  border:1px solid var(--line);
+  min-height:180px;
+  display:grid;
+  place-items:center}
+.popup-preview-frame img{
+  display:block;
+  width:100%;
+  max-height:260px;
+  object-fit:contain;
+  background:#fff}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px}
+.filebox{
+  border:1px dashed rgba(31,104,214,
+.45);
+  border-radius:16px;
+  padding:14px;
+  background:rgba(31,104,214,
+.08)}
+.empty{
+  padding:24px;
+  text-align:center;
+  border:1px dashed var(--line);
+  border-radius:18px;
+  color:var(--muted)}
+.toast{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:50;
+  padding:13px 16px;
+  border-radius:16px;
+  color:#fff;
+  background:#111827;
+  box-shadow:var(--shadow)}
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px}
+.day{
+  min-height:92px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  padding:8px}
+.notice{
+  border-left:4px solid var(--blue);
+  padding:10px 12px;
+  background:#fff;
+  border-radius:12px}
+.danger-zone{
+  border:1px solid rgba(180,35,24,
+.25);
+  background:rgba(180,35,24,
+.06);
+  border-radius:16px;
+  padding:14px}
+.front-workspace{
+  margin:16px 0;
+  padding:18px;
+  border-radius:24px}
+.front-workspace.full-page{
+  min-height:calc(100vh - 128px);
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none}
+.front-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px}
+.front-card{
+  border:1px solid rgba(255,255,255,
+.75);
+  border-radius:18px;
+  background:rgba(255,255,255,
+.82);
+  padding:14px;
+  box-shadow:0 12px 34px rgba(25,38,64,
+.08)}
+.front-card strong{
+  display:block;
+  margin-bottom:6px}
+.front-table{
+  margin-top:12px}
+.front-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px}
+.banner-admin{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:12px}
+.banner-thumb{
+  min-height:116px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#1f68d6,#0f8f73);
+  background-size:cover;
+  background-position:center;
+  border:1px solid #e5e7eb;
+  padding:10px;
+  color:white;
+  display:flex;
+  align-items:end;
+  font-weight:900}
+.banner-thumb.clean{
+  color:transparent;
+  text-shadow:none}
+.banner-thumb.clean:empty:before{
+  content:"";
+  width:36px;
+  height:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.72)}
+.menu-cover-admin{
+  min-height:136px}
+.hero-dots{
+  position:absolute;
+  right:18px;
+  bottom:16px;
+  z-index:2;
+  display:flex;
+  gap:8px}
+.hero-dot{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,
+.58)}
+.hero-dot.active{
+  width:26px;
+  background:#fff}
+.subnav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:10px 0}
+.subnav button{
+  border:0;
+  border-radius:999px;
+  padding:8px 10px;
+  background:#eef2ff;
+  color:#3730a3;
+  font-weight:800}
+.subnav button.active{
+  background:#172033;
+  color:#fff}
+.front-detail{
+  display:grid;
+  gap:16px}
+.detail-hero{
+  border-radius:26px;
+  padding:22px;
+  background:linear-gradient(135deg,rgba(23,32,51,
+.96),rgba(31,104,214,
+.82));
+  color:#fff;
+  box-shadow:var(--shadow)}
+.detail-hero .eyebrow{
+  color:#bfdbfe}
+.detail-hero h1{
+  margin-bottom:8px}
+.module-layout{
+  display:grid;
+  grid-template-columns:260px minmax(0,1fr);
+  gap:16px}
+.module-side{
+  align-self:start;
+  position:sticky;
+  top:96px;
+  padding:14px;
+  border-radius:20px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  box-shadow:0 10px 26px rgba(15,23,42,
+.06)}
+.module-side button{
+  width:100%;
+  border:0;
+  text-align:left;
+  border-radius:12px;
+  padding:10px;
+  margin:3px 0;
+  background:#f8fafc;
+  color:#334155;
+  font-weight:800}
+.module-side button.active{
+  background:#172033;
+  color:#fff}
+.module-main{
+  display:grid;
+  gap:14px;
+  min-width:0}
+.detail-tools{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) 180px 180px auto;
+  gap:10px;
+  padding:14px;
+  border-radius:18px;
+  background:#fff;
+  border:1px solid #e5e7eb}
+.detail-panel{
+  padding:16px;
+  border-radius:20px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+  box-shadow:0 10px 26px rgba(15,23,42,
+.06)}
+.breadcrumb{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin-bottom:8px;
+  color:#dbeafe;
+  font-weight:800}
+.breadcrumb button{
+  border:0;
+  border-radius:999px;
+  padding:7px 10px;
+  background:rgba(255,255,255,
+.15);
+  color:#fff;
+  font-weight:900}
+.feature-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:8px}
+.feature-list span{
+  padding:10px;
+  border-radius:12px;
+  background:#f8fafc;
+  border:1px solid #e5e7eb;
+  font-weight:800;
+  color:#334155}
+@media(max-width:980px){
+  .toolbar,
+.content-grid,
+.admin,
+.admin-grid,
+.kpis,
+.admin-tools,
+.form-grid,
+.front-grid{
+  grid-template-columns:1fr}
+.sidebar{
+  height:auto;
+  min-height:auto;
+  overflow:visible}
+.side-nav{
+  max-height:360px}
+.menu-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-main{
+  height:auto;
+  overflow:visible}
+.admin-page{
+  overflow:visible}
+.admin-top{
+  position:static}
+.wide{
+  grid-column:auto}
+}
+@media(max-width:640px){
+  .app{
+  width:min(100% - 18px,1180px)}
+.topbar,
+.brand,
+.actions,
+.section-head{
+  align-items:stretch;
+  flex-direction:column}
+.menu-grid{
+  grid-template-columns:1fr}
+.hero-copy{
+  padding:24px}
+.calendar{
+  grid-template-columns:1fr}
+}
+.operation-board{
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:14px}
+.workflow{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px}
+.step{
+  display:block;
+  width:100%;
+  min-height:86px;
+  padding:12px;
+  border-radius:14px;
+  background:#f8fafc;
+  border:1px solid #e5e7eb;
+  text-align:left;
+  color:#172033}
+.step:hover,
+.subfolder-tile:hover{
+  border-color:rgba(31,104,214,
+.55);
+  box-shadow:0 10px 24px rgba(31,104,214,
+.1)}
+.step strong{
+  display:block}
+.subfolder-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+  margin-top:12px}
+.subfolder-tile{
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:#fff;
+  padding:12px;
+  text-align:left;
+  font-weight:900;
+  color:#172033}
+.subfolder-tile.active{
+  background:#172033;
+  color:#fff}
+.subfolder-tile.active span{
+  color:#dbeafe}
+.subfolder-tile span{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  font-weight:700;
+  color:#667085}
+.active-work{
+  border-left:5px solid var(--blue)}
+.action-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px}
+.module-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px}
+.stat-mini{
+  padding:10px;
+  border-radius:12px;
+  background:#f8fafc;
+  border:1px solid #e5e7eb}
+.stat-mini strong{
+  font-size:22px}
+.submenu-workspace{
+  display:grid;
+  gap:14px;
+  margin:12px 0 14px}
+.submenu-summary{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px}
+.submenu-summary>div,
+.submenu-column{
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  background:#f8fafc;
+  padding:12px}
+.submenu-columns{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px}
+.submenu-column h4{
+  margin:0 0 8px}
+.submenu-column ul,
+.submenu-column ol{
+  margin:0;
+  padding-left:20px}
+.submenu-column li{
+  margin:6px 0}
+.related-strip{
+  display:grid;
+  gap:8px}
+.related-item{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  background:#fff}
+@media(max-width:760px){
+  .operation-board,
+  .submenu-summary,
+  .submenu-columns,
+  .related-item{
+    grid-template-columns:1fr}
+  .workflow{
+    grid-template-columns:1fr}
+}
+.empty-action{
+  display:grid;
+  gap:12px;
+  place-items:center;
+  padding:26px;
+  border-radius:18px;
+  border:1px dashed rgba(31,104,214,
+.45);
+  background:#f8fafc;
+  text-align:center}
+.official-detail{
+  display:grid;
+  gap:16px}
+.formal-header{
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f8fafc,#eef6ff);
+  border:1px solid #dbeafe}
+.formal-header h3{
+  margin-bottom:6px}
+.detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px}
+.detail-row{
+  padding:12px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #e5e7eb}
+.detail-row span{
+  display:block;
+  color:#667085;
+  font-size:12px;
+  font-weight:900}
+.detail-row strong{
+  display:block;
+  margin-top:4px;
+  white-space:pre-wrap}
+.detail-row.wide{
+  grid-column:1/-1}
+.attachment-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px;
+  border-radius:16px;
+  background:#f8fafc;
+  border:1px dashed rgba(31,104,214,
+.45)}
+.record-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:flex-end}
+.size-note{
+  padding:10px 12px;
+  border-radius:12px;
+  background:rgba(15,143,115,
+.1);
+  color:#0f766e;
+  font-weight:800}
+@media(max-width:980px){
+  .module-layout,
+.operation-board,
+.workflow,
+.detail-grid{
+  grid-template-columns:1fr}
+.module-side{
+  position:static;
+  display:flex;
+  gap:8px;
+  overflow:auto;
+  align-items:center}
+.module-side strong,
+.module-side hr,
+.module-side .feature-list{
+  display:none}
+.module-side button{
+  white-space:nowrap;
+  min-width:max-content}
+.detail-tools{
+  grid-template-columns:1fr}
+.front-workspace.full-page{
+  min-height:auto}
+.detail-hero{
+  border-radius:22px}
+.detail-hero .front-actions{
+  align-items:stretch}
+.detail-hero .front-actions button{
+  width:100%}
+}
+  </style>
+</head>
+<body>
+  <main id="loginView" class="login">
+    <section class="login-card glass">
+      <div class="badge"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcT34fb-eEuh4TTEb2rQiCYvaW3bEbucSZKQ&s" alt="โลโก้โรงเรียนสิชลคุณาธารวิทยา"></div>
+      <p class="eyebrow" style="margin-top:18px">ระบบองค์กรภายใน</p>
+      <h1>แฟ้มผลงานครูสังคมศึกษา</h1>
+      <p class="muted">เข้าสู่ระบบเพื่อจัดเก็บ ค้นหา แบ่งปันแฟ้มผลงาน และบริหารงานกลุ่มสาระ</p>
+      <form id="loginForm" class="stack">
+        <label>
+<span>ชื่อผู้ใช้หรือ Email โรงเรียน</span>
+<input id="loginUser" autocomplete="username" required>
+</label>
+        <label>
+<span>รหัสผ่าน</span>
+<div class="password-box">
+<input id="loginPass" type="password" autocomplete="current-password" required>
+<button id="togglePassword" type="button" aria-label="เปิด/ปิดการแสดงรหัสผ่าน">👁</button>
+</div>
+</label>
+        <label class="remember-row">
+<input id="rememberLogin" type="checkbox">
+<span>จดจำชื่อผู้ใช้บนอุปกรณ์นี้</span>
+</label>
+        <button class="primary" type="submit">เข้าสู่ระบบ</button>
+        <p id="loginMsg" class="muted" aria-live="polite">
+</p>
+      </form>
+    </section>
+  </main>
+
+  <main id="frontView" class="app hidden">
+    <header class="topbar glass">
+      <div class="brand">
+<div class="badge"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcT34fb-eEuh4TTEb2rQiCYvaW3bEbucSZKQ&s" alt="โลโก้โรงเรียนสิชลคุณาธารวิทยา"></div>
+<div>
+<p class="eyebrow">โรงเรียนสิชลคุณาธารวิทยา</p>
+<h1>ระบบแฟ้มผลงานครูกลุ่มสาระสังคมศึกษา</h1>
+</div>
+</div>
+      <div class="actions">
+        <button class="ghost" id="profileBtn">โปรไฟล์</button>
+        <button class="secondary" id="refreshBtn">รีเฟรชข้อมูล</button>
+        <button class="secondary" id="adminOpenBtn">หลังบ้าน</button>
+        <button class="danger" id="logoutBtn">ออกจากระบบ</button>
+      </div>
+    </header>
+    <section id="frontHero" class="hero glass">
+<div class="hero-copy">
+<p class="eyebrow">หน้าบ้านแบบแฟ้มร่วม</p>
+<h2>ค้นเอกสาร ผลงาน เกียรติบัตร โครงการ และสื่อการสอนได้จากที่เดียว</h2>
+<p>รองรับ PDF, Word, Excel, PowerPoint, รูปภาพ, ZIP และใช้งานบนมือถือได้</p>
+</div>
+<div id="heroDots" class="hero-dots">
+</div>
+</section>
+    <section id="frontToolbar" class="toolbar glass">
+      <label>
+<span>ค้นหาเร็ว</span>
+<input id="frontSearch" placeholder="ค้นเอกสาร ครู โครงการ แท็ก">
+</label>
+      <label>
+<span>ครู</span>
+<select id="teacherFilter">
+</select>
+</label>
+      <button class="secondary" id="newFolderBtn">เพิ่มแฟ้ม</button>
+      <button class="primary" id="uploadBtn">อัปโหลดไฟล์</button>
+    </section>
+    <section id="frontMenus" class="menu-grid">
+</section>
+    <section id="frontWorkspace" class="front-workspace glass">
+</section>
+    <section id="frontSummary" class="content-grid">
+      <div class="panel glass">
+<div class="section-head">
+<div>
+<p class="eyebrow">แฟ้มครู</p>
+<h2>แฟ้มผลงานร่วม</h2>
+</div>
+<span id="folderCount" class="pill">
+</span>
+</div>
+<div id="folderList" class="list">
+</div>
+</div>
+      <div class="panel glass">
+<div class="section-head">
+<div>
+<p class="eyebrow">เอกสาร</p>
+<h2 id="docTitle">รายการผลงาน</h2>
+</div>
+<span id="docCount" class="pill">
+</span>
+</div>
+<div id="docList" class="list">
+</div>
+</div>
+    </section>
+  </main>
+
+  <main id="adminView" class="admin hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+<div class="badge"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcT34fb-eEuh4TTEb2rQiCYvaW3bEbucSZKQ&s" alt="โลโก้โรงเรียนสิชลคุณาธารวิทยา"></div>
+<div>
+<strong style="color:white">SICHON STV INTERNAL</strong>
+<br>
+<span class="muted">ระบบจัดการภายใน</span>
+</div>
+</div>
+      <div class="side-user">
+<strong id="sideUserName" style="color:white">-</strong>
+<br>
+<span id="sideUserRole" class="muted">-</span>
+</div>
+      <nav id="adminNav" class="side-nav">
+</nav>
+      <div style="padding:12px;border-top:1px solid rgba(255,255,255,.08)">
+<button class="ghost" id="frontBackBtn" style="width:100%">กลับหน้าบ้าน</button>
+</div>
+    </aside>
+    <section class="admin-main">
+      <header class="admin-top">
+<div>
+<p class="eyebrow">Back Office</p>
+<h2 id="adminTitle" style="margin:0">Dashboard</h2>
+</div>
+<div class="actions">
+<button class="secondary" id="backupBtn">สำรองข้อมูล</button>
+<button class="secondary" id="refreshBtn2">รีเฟรชข้อมูล</button>
+<button class="danger" id="logoutBtn2">ออกจากระบบ</button>
+</div>
+</header>
+      <div id="adminContent" class="admin-page">
+</div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+<div class="modal-card glass">
+<div class="section-head">
+<h2 id="modalTitle">เพิ่มข้อมูล</h2>
+<button class="ghost" id="modalClose">ปิด</button>
+</div>
+<div id="modalBody">
+</div>
+</div>
+</div>
+  <div id="welcomePopup" class="welcome-popup hidden" role="dialog" aria-modal="true" aria-label="ประกาศหน้าเว็บ">
+<div class="welcome-card">
+<div class="welcome-head">
+<button id="welcomePopupClose" type="button" aria-label="ปิดประกาศ">×</button>
+</div>
+<a id="welcomePopupLink" class="welcome-body" href="#" target="_blank" rel="noopener">
+<img id="welcomePopupImage" alt="ประกาศหน้าเว็บ">
+</a>
+</div>
+</div>
+  <div id="toast" class="toast hidden">
+</div>
+
+  <script>
+const STORAGE_KEY="social-stv-admin-v5";
+const SESSION_KEY="social-stv-session-v1";
+const DEVICE_KEY="social-stv-device-v1";
+const POPUP_SEEN_KEY="social-stv-popup-seen-v1";
+const SCHOOL_LOGO_URL="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcT34fb-eEuh4TTEb2rQiCYvaW3bEbucSZKQ&s";
+
+    const SUPABASE_URL="https://hkcbihhhwoatxpmsorcv.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY="sb_publishable_TN6NRPtdESJ8CapcXf9bYQ_4b0_deu0";
+
+    let supabaseClient=null;
+    let supabaseSdkFailed=false;
+    let cloudReady=false;
+    let cloudUser=null;
+    let cloudAccessToken="";
+    let cloudRefreshToken="";
+    let cloudSaveTimer=null;
+    let cloudSaving=false;
+    let realtimeChannel=null;
+    let lastCloudUpdate="";
+    let presenceTimer=null;
+    let cloudPollTimer=null;
+    let lastPresenceNotice="";
+
+    async function getSupabaseClient(){
+      if(supabaseClient)return supabaseClient;
+      if(supabaseSdkFailed)throw new Error("Supabase SDK CDN โหลดไม่สำเร็จ ระบบจะใช้ REST สำรอง");
+
+      try{const mod=await import("https://esm.sh/@supabase/supabase-js@2");
+
+      supabaseClient=mod.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+      return supabaseClient;
+      }catch(err){supabaseSdkFailed=true;
+      throw err}
+
+    }
+const clone=x=>JSON.parse(JSON.stringify(x));
+
+    const id=p=>p+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+
+    const today=()=>new Date().toISOString().slice(0,10);
+
+    const thaiDate=v=>v?new Date(v).toLocaleDateString("th-TH"):"-";
+
+    const money=n=>Number(n||0).toLocaleString("th-TH");
+
+    const baseModules=[
+      {key:"personnel",group:"เมนูหลัก",title:"ข้อมูลบุคลากร",icon:"บค",color:"#1f68d6",collection:"teachers",subs:["รายชื่อครูทั้งหมด","ข้อมูลส่วนตัว","เบอร์โทร / อีเมล","วิชาและระดับชั้นที่สอน","ตารางสอน","ภาระงานพิเศษ","วันลา / สถิติการลา","ประวัติการอบรม","ดาวน์โหลดเอกสารประจำตัว"]},
+      {key:"plc",group:"เมนูหลัก",title:"ประชุม PLC",icon:"PLC",color:"#7c3aed",collection:"documents",docType:"PLC",subs:["ปฏิทินประชุม","กำหนดการประชุม","หนังสือเชิญประชุม","วาระการประชุม","รายงานการประชุม","ภาพกิจกรรม","ไฟล์ประกอบการประชุม","สรุปผล PLC","Best Practice"]},
+      {key:"project_reports",group:"เมนูหลัก",title:"รายงานโครงการ",icon:"รง",color:"#0f8f73",collection:"documents",docType:"รายงานโครงการ",subs:["เสนอโครงการ","งบประมาณ","ปฏิทินดำเนินงาน","ภาพกิจกรรม","เอกสารเบิกจ่าย","แบบประเมิน","รายงานสรุปโครงการ","ผลการประเมิน","ไฟล์ PDF"]},
+      {key:"project_tracking",group:"เมนูหลัก",title:"ติดตามโครงการ",icon:"ตค",color:"#b23a5b",collection:"projects",subs:["โครงการทั้งหมด","โครงการประจำปี","แผนปฏิบัติการ","ปฏิทินกิจกรรม","งบประมาณ","ความก้าวหน้า (%)"]},
+      {key:"certificates",group:"เมนูหลัก",title:"เกียรติบัตรครู",icon:"กบ",color:"#b47b20",collection:"certificates",subs:["อัปโหลดเกียรติบัตร","แยกตามปีการศึกษา","แยกตามประเภท","ประวัติการอบรม","วPA","ดาวน์โหลดไฟล์","รวมชั่วโมงอบรม"]},
+      {key:"supervision",group:"เมนูหลัก",title:"นิเทศการสอน",icon:"นท",color:"#334155",collection:"supervisions",subs:["ปฏิทินนิเทศ","แผนการนิเทศ","แบบประเมิน","รายงานผล","ข้อเสนอแนะ","ภาพกิจกรรม","สรุปผลการนิเทศ"]},
+      {key:"central_docs",group:"คลังสารสนเทศ",title:"คลังเอกสารกลาง",icon:"คก",color:"#2563eb",collection:"documents",docType:"คลังกลาง",subs:["หลักสูตรสถานศึกษา","ตัวชี้วัด","แผนการจัดการเรียนรู้","Active Learning","SAR","PA","วPA","PLC","แบบฟอร์ม Word","แบบฟอร์ม Excel","แบบฟอร์ม PDF","หนังสือราชการ","คู่มือครู","ข้อสอบกลาง","เฉลยข้อสอบ","สื่อการสอน"]},
+      {key:"lesson_plans",group:"คลังสารสนเทศ",title:"แผนการสอน",icon:"ผส",color:"#0891b2",collection:"documents",docType:"แผนการสอน",subs:["ม.1","ม.2","ม.3","ม.4","ม.5","ม.6","ประวัติศาสตร์","ภูมิศาสตร์","หน้าที่พลเมือง","ศาสนา","เศรษฐศาสตร์","PowerPoint","ใบงาน","ใบความรู้","แบบทดสอบ"]},
+      {key:"exams",group:"คลังสารสนเทศ",title:"ข้อสอบและคลังข้อสอบ",icon:"ขส",color:"#dc2626",collection:"documents",docType:"ข้อสอบ",subs:["ข้อสอบกลางภาค","ปลายภาค","Blueprint","เฉลย","วิเคราะห์ข้อสอบ","O-NET","NT","ค้นหาตามระดับชั้น","ค้นหาตามรายวิชา","ค้นหาตามปีการศึกษา"]},
+      {key:"calendar",group:"สื่อสารและกิจกรรม",title:"ปฏิทินงานกลุ่มสาระ",icon:"ปฏ",color:"#16a34a",collection:"events",subs:["วันประชุม","ส่งแผนการสอน","นิเทศ","กิจกรรมโรงเรียน","วันสำคัญ"]},
+      {key:"news",group:"สื่อสารและกิจกรรม",title:"ข่าวประชาสัมพันธ์",icon:"ขว",color:"#ea580c",collection:"news",subs:["ข่าวสารกลุ่มสาระ","แจ้งกำหนดส่งงาน","ประกาศต่าง ๆ"]},
+      {key:"forum",group:"สื่อสารและกิจกรรม",title:"กระดานสนทนา",icon:"สน",color:"#9333ea",collection:"threads",subs:["ถาม-ตอบ","แชร์สื่อการสอน","แลกเปลี่ยนไฟล์"]},
+      {key:"gallery",group:"สื่อสารและกิจกรรม",title:"ภาพกิจกรรม",icon:"ภพ",color:"#0d9488",collection:"albums",subs:["แยกตามปีการศึกษา","วันสำคัญ","ทัศนศึกษา","กิจกรรมโครงการ"]}
+    ];
+
+    const adminTabs=[
+      {key:"dashboard",group:"ภาพรวม",title:"Dashboard หน้าแรก"},
+      ...baseModules,
+      {key:"users",group:"ระบบผู้ดูแล",title:"ระบบผู้ใช้งาน"},
+      {key:"notifications",group:"ระบบผู้ดูแล",title:"แจ้งเตือน"},
+      {key:"logs",group:"ระบบผู้ดูแล",title:"ประวัติการเข้าใช้"},
+      {key:"backup",group:"ระบบผู้ดูแล",title:"Backup ข้อมูล"},
+      {key:"settings",group:"ระบบผู้ดูแล",title:"ตั้งค่าหน้าบ้าน"}
+    ];
+
+    const schemas={
+      teachers:[
+        ["name","ชื่อ-สกุล","text"],["email","Email โรงเรียน","email"],["phone","เบอร์โทร","text"],["position","ตำแหน่ง","text"],["subjects","วิชาและระดับชั้นที่สอน","textarea"],["schedule","ตารางสอน","textarea"],["extra","ภาระงานพิเศษ","textarea"],["leaveDays","วันลา / สถิติการลา","number"],["trainingHours","ชั่วโมงอบรมรวม","number"],["identityFile","เอกสารประจำตัว","file"],["photo","รูปภาพครู","file"]
+      ],
+      documents:[
+        ["title","ชื่อเอกสาร","text"],["module","หมวดหลัก","module"],["subcategory","เมนูย่อย","subcategory"],["owner","เจ้าของเอกสาร","teacher"],["academicYear","ปีการศึกษา","text"],["grade","ระดับชั้น","select:ทั้งหมด|ม.1|ม.2|ม.3|ม.4|ม.5|ม.6"],["subject","รายวิชา","text"],["status","สถานะ","select:ร่าง|ดำเนินการ|เสร็จสิ้น|เผยแพร่"],["tags","แท็ก","text"],["detail","รายละเอียด","textarea"],["file","ไฟล์แนบ","file"]
+      ],
+      projects:[
+        ["name","ชื่อโครงการ","text"],["owner","ผู้รับผิดชอบ","teacher"],["academicYear","ปีการศึกษา","text"],["status","สถานะ","select:ร่าง|ดำเนินการ|เสร็จสิ้น"],["budget","งบประมาณ","number"],["used","งบประมาณที่ใช้","number"],["progress","ความก้าวหน้า (%)","number"],["startDate","วันเริ่ม","date"],["endDate","วันสิ้นสุด","date"],["detail","รายละเอียด / ผลการประเมิน","textarea"],["file","ไฟล์โครงการ","file"]
+      ],
+      certificates:[
+        ["title","ชื่อเกียรติบัตร/อบรม","text"],["teacher","ครู","teacher"],["academicYear","ปีการศึกษา","text"],["category","ประเภท","select:อบรม|แข่งขัน|รางวัล|วPA|อื่น ๆ"],["hours","ชั่วโมงอบรม","number"],["issuer","หน่วยงานที่ออก","text"],["issuedDate","วันที่ได้รับ","date"],["file","ไฟล์เกียรติบัตร","file"]
+      ],
+      supervisions:[
+        ["title","หัวข้อการนิเทศ","text"],["teacher","ครูผู้รับการนิเทศ","teacher"],["supervisor","ผู้นิเทศ","text"],["date","วันที่นิเทศ","date"],["plan","แผนการนิเทศ","textarea"],["score","คะแนน/ผลประเมิน","number"],["suggestion","ข้อเสนอแนะ","textarea"],["file","ไฟล์รายงาน/แบบประเมิน","file"]
+      ],
+      events:[
+        ["title","ชื่องาน","text"],["type","ประเภท","select:ประชุม|ส่งงาน|นิเทศ|กิจกรรมโรงเรียน|วันสำคัญ|อื่น ๆ"],["date","วันที่","date"],["time","เวลา","text"],["owner","ผู้รับผิดชอบ","teacher"],["detail","รายละเอียด","textarea"]
+      ],
+      news:[
+        ["title","หัวข้อข่าว","text"],["category","ประเภท","select:ข่าวสารกลุ่มสาระ|แจ้งกำหนดส่งงาน|ประกาศต่าง ๆ"],["date","วันที่ประกาศ","date"],["pinned","ปักหมุด","select:ไม่|ใช่"],["body","รายละเอียดข่าว","textarea"],["file","ไฟล์แนบ","file"]
+      ],
+      threads:[
+        ["title","หัวข้อกระทู้","text"],["category","ประเภท","select:ถาม-ตอบ|แชร์สื่อการสอน|แลกเปลี่ยนไฟล์"],["author","ผู้ตั้งกระทู้","teacher"],["body","ข้อความ","textarea"],["replies","จำนวนตอบกลับ","number"],["file","ไฟล์แนบ","file"]
+      ],
+      albums:[
+        ["title","ชื่ออัลบั้ม","text"],["academicYear","ปีการศึกษา","text"],["category","ประเภท","select:วันสำคัญ|ทัศนศึกษา|กิจกรรมโครงการ|อื่น ๆ"],["date","วันที่กิจกรรม","date"],["detail","รายละเอียด","textarea"],["cover","รูปปก/ภาพกิจกรรม","file"]
+      ],
+      users:[
+        ["username","Username","text"],["password","รหัสผ่านเริ่มต้น","password"],["name","ชื่อผู้ใช้","text"],["email","Email","email"],["role","Role","select:admin|teacher|viewer"],["active","สถานะ","select:active|disabled"],["note","หมายเหตุ","textarea"]
+      ],
+      notifications:[
+        ["title","หัวข้อแจ้งเตือน","text"],["target","ส่งถึง","select:ทุกคน|Admin|Teacher|Viewer"],["type","ประเภท","select:งานใกล้ครบกำหนด|ประชุม|เอกสารใหม่|ประกาศ"],["dueDate","วันที่ครบกำหนด","date"],["body","รายละเอียด","textarea"]
+      ]
+    };
+
+    function seed(){
+      return {
+        settings:{school:"โรงเรียนสิชลคุณาธารวิทยา",department:"กลุ่มสาระสังคมศึกษา ศาสนา และวัฒนธรรม",bannerTitle:"ระบบแฟ้มผลงานครูกลุ่มสาระสังคมศึกษา",bannerText:"ระบบจัดเก็บ ค้นหา อนุมัติ แชร์ และสำรองเอกสารองค์กร รองรับไฟล์งานขนาดใหญ่ 50MB+ ผ่าน Supabase Storage",supabaseMode:"supabase",loginBgType:"gradient",loginBgColor:"#eef4fb",loginBgImage:"",loginBgOpacity:95,loginBgBlur:0,loginBgWash:16,loginCardOpacity:76,popupEnabled:"ไม่",popupImage:"",popupLink:"",popupFrequency:"ทุกครั้ง"},
+        banners:[
+          {id:"bn1",title:"Social STV Portfolio",image:"",active:"ใช่"},
+          {id:"bn2",title:"คลังเอกสารครูสังคมศึกษา",image:"",active:"ใช่"}
+        ],
+        users:[
+          {id:"u0",username:"Social.stv",password:"Social 12345678",name:"ซุปเปอร์แอดมินกลุ่มสาระสังคมศึกษา",email:"social.stv@social.stv.internal",role:"admin",active:"active",note:"บัญชีซุปเปอร์แอดมินหลักของระบบ"}
+        ],
+        teachers:[
+          {id:"t1",name:"ครูสังคม ตัวอย่าง",email:"teacher@school.ac.th",phone:"000-000-0001",position:"ครูผู้สอน",subjects:"หน้าที่พลเมือง ม.1-ม.3",schedule:"จันทร์ 1-3, พุธ 4-5",extra:"งานกิจกรรมประชาธิปไตย",leaveDays:2,trainingHours:18,identityFile:"teacher-profile.pdf",photo:""},
+          {id:"t2",name:"ครูประวัติศาสตร์ ตัวอย่าง",email:"history@school.ac.th",phone:"000-000-0002",position:"ครูผู้สอน",subjects:"ประวัติศาสตร์ ม.2, ม.5",schedule:"อังคาร 2-4, ศุกร์ 1-2",extra:"งานพิพิธภัณฑ์ท้องถิ่น",leaveDays:1,trainingHours:24,identityFile:"history-profile.pdf",photo:""},
+          {id:"t3",name:"ครูภูมิศาสตร์ ตัวอย่าง",email:"geo@school.ac.th",phone:"000-000-0003",position:"ครูผู้สอน",subjects:"ภูมิศาสตร์ ม.4-ม.6",schedule:"พฤหัส 1-4",extra:"งานสิ่งแวดล้อม",leaveDays:0,trainingHours:12,identityFile:"geo-profile.pdf",photo:""}
+        ],
+        folders:[
+          {id:"f1",owner:"t1",title:"แฟ้มผลงานครูสังคม ตัวอย่าง",desc:"รวมแผนการสอน เกียรติบัตร และรายงานโครงการ",created:"2569-06-20"},
+          {id:"f2",owner:"t2",title:"แฟ้มประวัติศาสตร์และวัฒนธรรม",desc:"ผลงานและสื่อการเรียนรู้ประวัติศาสตร์",created:"2569-06-21"}
+        ],
+        documents:[
+          {id:"d1",title:"แผนการจัดการเรียนรู้ หน้าที่พลเมือง",module:"lesson_plans",subcategory:"ม.2",owner:"t1",academicYear:"2569",grade:"ม.2",subject:"หน้าที่พลเมือง",status:"เผยแพร่",tags:"แผนการสอน,ใบงาน",detail:"แผนพร้อมใบงานและแบบทดสอบ",file:"lesson-plan.pdf",type:"PDF",date:"2026-06-20"},
+          {id:"d2",title:"รายงานการประชุม PLC ครั้งที่ 2",module:"plc",subcategory:"รายงานการประชุม",owner:"t3",academicYear:"2569",grade:"ทั้งหมด",subject:"PLC",status:"เสร็จสิ้น",tags:"PLC,รายงานประชุม",detail:"สรุปประเด็นแลกเปลี่ยนเรียนรู้",file:"plc-meeting.pdf",type:"PDF",date:"2026-06-23"},
+          {id:"d3",title:"รายงานโครงการสืบสานวัฒนธรรมท้องถิ่น",module:"project_reports",subcategory:"รายงานสรุปโครงการ",owner:"t2",academicYear:"2569",grade:"ทั้งหมด",subject:"วัฒนธรรม",status:"เสร็จสิ้น",tags:"โครงการ,วัฒนธรรม",detail:"รายงานผลและไฟล์ประเมิน",file:"culture-report.docx",type:"DOCX",date:"2026-06-22"},
+          {id:"d4",title:"Blueprint ข้อสอบปลายภาค ม.3",module:"exams",subcategory:"Blueprint",owner:"t1",academicYear:"2569",grade:"ม.3",subject:"สังคมศึกษา",status:"เผยแพร่",tags:"ข้อสอบ,Blueprint",detail:"ตารางวิเคราะห์ข้อสอบ",file:"blueprint-m3.xlsx",type:"XLSX",date:"2026-06-24"}
+        ],
+        projects:[
+          {id:"p1",name:"สืบสานวัฒนธรรมท้องถิ่น",owner:"t2",academicYear:"2569",status:"ดำเนินการ",budget:32000,used:18500,progress:58,startDate:"2026-06-01",endDate:"2026-08-30",detail:"อยู่ระหว่างรวบรวมภาพกิจกรรม",file:"project-plan.pdf"},
+          {id:"p2",name:"ส่งเสริมประชาธิปไตยในโรงเรียน",owner:"t1",academicYear:"2569",status:"ร่าง",budget:18000,used:0,progress:12,startDate:"2026-07-01",endDate:"2026-09-15",detail:"รออนุมัติโครงการ",file:""},
+          {id:"p3",name:"ค่ายภูมิศาสตร์ภาคสนาม",owner:"t3",academicYear:"2569",status:"เสร็จสิ้น",budget:45000,used:43800,progress:100,startDate:"2026-05-10",endDate:"2026-05-12",detail:"ปิดโครงการแล้ว",file:"summary.pdf"}
+        ],
+        certificates:[
+          {id:"c1",title:"อบรม Active Learning",teacher:"t1",academicYear:"2569",category:"อบรม",hours:6,issuer:"สพฐ.",issuedDate:"2026-06-21",file:"active-learning.jpg"},
+          {id:"c2",title:"วPA ด้านการจัดการเรียนรู้",teacher:"t2",academicYear:"2569",category:"วPA",hours:12,issuer:"โรงเรียน",issuedDate:"2026-06-18",file:"pa.pdf"}
+        ],
+        supervisions:[
+          {id:"s1",title:"นิเทศการสอนหน้าที่พลเมือง",teacher:"t1",supervisor:"หัวหน้ากลุ่มสาระ",date:"2026-07-05",plan:"สังเกตชั้นเรียนและตรวจแผน",score:88,suggestion:"เพิ่มกิจกรรมสะท้อนคิดท้ายคาบ",file:"supervision-form.docx"}
+        ],
+        events:[
+          {id:"e1",title:"ประชุม PLC กลุ่มสาระ",type:"ประชุม",date:"2026-06-27",time:"15:30",owner:"t1",detail:"ห้องสังคมศึกษา"},
+          {id:"e2",title:"กำหนดส่งแผนการสอน",type:"ส่งงาน",date:"2026-06-30",time:"16:00",owner:"t2",detail:"ส่งไฟล์ PDF ในระบบ"},
+          {id:"e3",title:"นิเทศการสอนรอบที่ 1",type:"นิเทศ",date:"2026-07-05",time:"09:00",owner:"t3",detail:"ตามตารางนิเทศ"}
+        ],
+        news:[
+          {id:"n1",title:"แจ้งกำหนดส่งแผนการสอนภาคเรียนที่ 1",category:"แจ้งกำหนดส่งงาน",date:"2026-06-24",pinned:"ใช่",body:"ขอให้ครูทุกท่านอัปโหลดแผนการสอนภายในกำหนด",file:""},
+          {id:"n2",title:"เปิดคลังเอกสารกลางสำหรับแบบฟอร์มใหม่",category:"ข่าวสารกลุ่มสาระ",date:"2026-06-23",pinned:"ไม่",body:"แบบฟอร์ม Word Excel PDF พร้อมใช้งาน",file:""}
+        ],
+        threads:[
+          {id:"th1",title:"ขอแบ่งปันสื่อการสอนเรื่องประชาธิปไตย",category:"แชร์สื่อการสอน",author:"t1",body:"ใครมี PowerPoint ขอแลกเปลี่ยนครับ",replies:4,file:""},
+          {id:"th2",title:"สอบถาม Blueprint ปลายภาค ม.3",category:"ถาม-ตอบ",author:"t2",body:"ต้องการตัวอย่าง blueprint",replies:2,file:""}
+        ],
+        albums:[
+          {id:"a1",title:"กิจกรรมวันสำคัญทางศาสนา",academicYear:"2569",category:"วันสำคัญ",date:"2026-06-15",detail:"ภาพกิจกรรมหน้าเสาธงและห้องประชุม",cover:"activity.jpg"}
+        ],
+        notifications:[
+          {id:"no1",title:"ส่งแผนการสอนใกล้ครบกำหนด",target:"Teacher",type:"งานใกล้ครบกำหนด",dueDate:"2026-06-30",body:"กรุณาอัปโหลดแผนการสอน"},
+          {id:"no2",title:"มีเอกสารใหม่ในคลังกลาง",target:"ทุกคน",type:"เอกสารใหม่",dueDate:"2026-06-26",body:"เพิ่มแบบฟอร์มรายงานโครงการ"}
+        ],
+        logs:[],
+        deletedRecords:{}
+      };
+
+    }
+let db=loadDb();
+
+    let session=null;
+
+    let adminTab="dashboard";
+
+    let currentModule="all";
+
+    let currentTeacher="all";
+
+    let frontQuery="";
+
+    let adminQuery="";
+
+    let adminFilter="all";
+
+    function enterpriseRecords(){
+      return {
+        documents:[
+          {id:"d_plc_calendar",title:"ปฏิทินประชุม PLC ภาคเรียนที่ 1",module:"plc",subcategory:"ปฏิทินประชุม",owner:"t1",academicYear:"2569",grade:"ทั้งหมด",subject:"PLC",status:"เผยแพร่",tags:"PLC,ปฏิทิน",detail:"กำหนดวันประชุม PLC รายเดือน พร้อมผู้รับผิดชอบ",file:"plc-calendar-2569.pdf",type:"PDF",date:"2026-06-25"},
+          {id:"d_plc_invite",title:"หนังสือเชิญประชุม PLC ครั้งที่ 3",module:"plc",subcategory:"หนังสือเชิญประชุม",owner:"t1",academicYear:"2569",grade:"ทั้งหมด",subject:"PLC",status:"เผยแพร่",tags:"หนังสือเชิญ,ประชุม",detail:"เอกสารเชิญประชุมสำหรับครูในกลุ่มสาระ",file:"plc-invite-03.docx",type:"DOCX",date:"2026-06-26"},
+          {id:"d_project_proposal",title:"เสนอโครงการสัปดาห์สังคมศึกษา",module:"project_reports",subcategory:"เสนอโครงการ",owner:"t2",academicYear:"2569",grade:"ทั้งหมด",subject:"โครงการ",status:"ร่าง",tags:"เสนอโครงการ,งบประมาณ",detail:"แบบเสนอโครงการก่อนดำเนินงานพร้อมกรอบงบประมาณ",file:"social-week-proposal.docx",type:"DOCX",date:"2026-06-18"},
+          {id:"d_project_budget",title:"เอกสารเบิกจ่ายโครงการวัฒนธรรมท้องถิ่น",module:"project_reports",subcategory:"เอกสารเบิกจ่าย",owner:"t2",academicYear:"2569",grade:"ทั้งหมด",subject:"งบประมาณ",status:"ดำเนินการ",tags:"เบิกจ่าย,งบประมาณ",detail:"หลักฐานเบิกจ่ายระหว่างดำเนินงาน",file:"culture-budget.xlsx",type:"XLSX",date:"2026-06-21"},
+          {id:"d_central_curriculum",title:"หลักสูตรสถานศึกษากลุ่มสาระสังคมศึกษา",module:"central_docs",subcategory:"หลักสูตรสถานศึกษา",owner:"t1",academicYear:"2569",grade:"ม.1-ม.6",subject:"หลักสูตร",status:"เผยแพร่",tags:"หลักสูตร,ตัวชี้วัด",detail:"เอกสารหลักสูตรและโครงสร้างรายวิชาของกลุ่มสาระ",file:"social-curriculum.pdf",type:"PDF",date:"2026-06-10"},
+          {id:"d_central_form",title:"แบบฟอร์มรายงานโครงการกลาง",module:"central_docs",subcategory:"แบบฟอร์ม Word",owner:"t3",academicYear:"2569",grade:"ทั้งหมด",subject:"แบบฟอร์ม",status:"เผยแพร่",tags:"แบบฟอร์ม,Word",detail:"ไฟล์แม่แบบสำหรับรายงานสรุปโครงการ",file:"project-report-template.docx",type:"DOCX",date:"2026-06-11"},
+          {id:"d_lesson_ppt",title:"PowerPoint ประชาธิปไตยกับชีวิตประจำวัน",module:"lesson_plans",subcategory:"PowerPoint",owner:"t1",academicYear:"2569",grade:"ม.3",subject:"หน้าที่พลเมือง",status:"เผยแพร่",tags:"PowerPoint,สื่อการสอน",detail:"สื่อประกอบแผนการสอนพร้อมกิจกรรมอภิปราย",file:"democracy-life.pptx",type:"PPTX",date:"2026-06-19"},
+          {id:"d_lesson_worksheet",title:"ใบงานภูมิศาสตร์ เรื่องแผนที่และภูมิสารสนเทศ",module:"lesson_plans",subcategory:"ใบงาน",owner:"t3",academicYear:"2569",grade:"ม.4",subject:"ภูมิศาสตร์",status:"เผยแพร่",tags:"ใบงาน,ภูมิศาสตร์",detail:"ใบงานพร้อมเกณฑ์ตรวจและเฉลยเบื้องต้น",file:"gis-worksheet.pdf",type:"PDF",date:"2026-06-20"},
+          {id:"d_exam_midterm",title:"ข้อสอบกลางภาค สังคมศึกษา ม.2",module:"exams",subcategory:"ข้อสอบกลางภาค",owner:"t1",academicYear:"2569",grade:"ม.2",subject:"สังคมศึกษา",status:"รออนุมัติ",tags:"ข้อสอบ,กลางภาค",detail:"ชุดข้อสอบพร้อมตารางวิเคราะห์ตัวชี้วัด",file:"midterm-social-m2.docx",type:"DOCX",date:"2026-06-24"},
+          {id:"d_exam_answer",title:"เฉลยข้อสอบปลายภาค ประวัติศาสตร์ ม.5",module:"exams",subcategory:"เฉลย",owner:"t2",academicYear:"2569",grade:"ม.5",subject:"ประวัติศาสตร์",status:"เผยแพร่",tags:"เฉลย,ปลายภาค",detail:"เฉลยและแนวการให้คะแนน",file:"history-final-answer.pdf",type:"PDF",date:"2026-06-24"}
+        ],
+        projects:[
+          {id:"p4",name:"สัปดาห์สังคมศึกษาและวัฒนธรรม",owner:"t1",academicYear:"2569",status:"ดำเนินการ",budget:28000,used:9600,progress:35,startDate:"2026-07-10",endDate:"2026-07-15",detail:"เตรียมฐานกิจกรรมและประกวดผลงานนักเรียน",file:"social-week-plan.pdf"}
+        ],
+        certificates:[
+          {id:"c3",title:"อบรมการวัดและประเมินผลฐานสมรรถนะ",teacher:"t3",academicYear:"2569",category:"อบรม",hours:9,issuer:"สพม.",issuedDate:"2026-06-25",file:"competency-assessment.pdf"}
+        ],
+        supervisions:[
+          {id:"s2",title:"นิเทศแผนการสอนภูมิศาสตร์ ม.4",teacher:"t3",supervisor:"หัวหน้ากลุ่มสาระ",date:"2026-07-12",plan:"ตรวจแผนและสังเกตการใช้สื่อแผนที่",score:91,suggestion:"เพิ่มการใช้คำถามปลายเปิดและกิจกรรมกลุ่ม",file:"geo-supervision.pdf"}
+        ],
+        events:[
+          {id:"e4",title:"กิจกรรมวันอาเซียน",type:"กิจกรรมโรงเรียน",date:"2026-08-08",time:"08:30",owner:"t2",detail:"จัดนิทรรศการและตอบคำถามอาเซียน"},
+          {id:"e5",title:"ส่ง Blueprint ข้อสอบปลายภาค",type:"ส่งงาน",date:"2026-07-20",time:"16:00",owner:"t1",detail:"ส่งไฟล์ Blueprint ผ่านระบบแฟ้มผลงาน"}
+        ],
+        news:[
+          {id:"n3",title:"ประกาศตรวจสอบเอกสารก่อนเผยแพร่",category:"ประกาศต่าง ๆ",date:"2026-06-27",pinned:"ใช่",body:"ขอให้ครูตรวจชื่อไฟล์ หมวดหมู่ และสถานะก่อนเผยแพร่ในระบบ",file:""}
+        ],
+        threads:[
+          {id:"th3",title:"แลกเปลี่ยนไฟล์ใบงาน Active Learning",category:"แลกเปลี่ยนไฟล์",author:"t3",body:"รวบรวมใบงานที่ใช้กับ ม.4-ม.6 เพื่อใช้ร่วมกันในกลุ่มสาระ",replies:1,file:"active-learning-pack.zip"}
+        ],
+        albums:[
+          {id:"a2",title:"ทัศนศึกษาพิพิธภัณฑ์ท้องถิ่น",academicYear:"2569",category:"ทัศนศึกษา",date:"2026-06-22",detail:"ภาพกิจกรรมศึกษาแหล่งเรียนรู้ท้องถิ่นของนักเรียน",cover:"museum-trip.jpg"}
+        ],
+        notifications:[
+          {id:"no3",title:"ตรวจสอบ Blueprint ก่อนเผยแพร่",target:"Teacher",type:"งานใกล้ครบกำหนด",dueDate:"2026-07-20",body:"กรุณาตรวจสอบ Blueprint และอัปโหลดไฟล์ฉบับสมบูรณ์"}
+        ]
+      }
+    }
+
+function normalizeDb(data){const fresh=seed();
+data=data||fresh;
+data.settings={...fresh.settings,...(data.settings||{})};
+data.settings.supabaseMode="supabase";
+if(!data.settings.school||data.settings.school==="โรงเรียนบ้านกรูดา")data.settings.school="โรงเรียนสิชลคุณาธารวิทยา";
+if(!("bannerTitle" in data.settings)||data.settings.bannerTitle==="Social Studies Portfolio")data.settings.bannerTitle="ระบบแฟ้มผลงานครูกลุ่มสาระสังคมศึกษา";
+if(!("bannerText" in data.settings)||String(data.settings.bannerText||"").includes("ค้นเอกสาร ผลงาน"))data.settings.bannerText=fresh.settings.bannerText;
+["banners","users","teachers","folders","documents","projects","certificates","supervisions","events","news","threads","albums","notifications","logs"].forEach(k=>{if(!Array.isArray(data[k]))data[k]=fresh[k]||[]});
+if(!data.menuCovers||Array.isArray(data.menuCovers))data.menuCovers={};
+if(!data.deletedRecords||Array.isArray(data.deletedRecords))data.deletedRecords={};
+data.users=data.users.filter(u=>!String(u.username||"").toLowerCase().startsWith("demo."));
+const superAdmin={id:"u0",username:"Social.stv",password:"Social 12345678",name:"ซุปเปอร์แอดมินกลุ่มสาระสังคมศึกษา",email:"social.stv@social.stv.internal",role:"admin",active:"active",note:"บัญชีซุปเปอร์แอดมินหลักของระบบ"};
+const currentSuper=data.users.find(u=>String(u.username||"").toLowerCase()==="social.stv");
+if(currentSuper){Object.assign(currentSuper,superAdmin,{id:currentSuper.id||superAdmin.id})}else{data.users.unshift(superAdmin)}
+const pack=enterpriseRecords();
+Object.keys(pack).forEach(k=>pack[k].forEach(item=>{if(data.deletedRecords?.[k]?.includes(item.id))return;
+if(!data[k].some(x=>x.id===item.id))data[k].push(item)}));
+Object.keys(data.deletedRecords||{}).forEach(k=>{if(Array.isArray(data[k]))data[k]=data[k].filter(item=>!data.deletedRecords[k].includes(item.id))});
+return data}
+
+function stripHeavyCacheFields(value){const copy=clone(value);
+const scrub=item=>{if(!item||typeof item!=="object")return;
+Object.keys(item).forEach(k=>{if(k.endsWith("Data")&&typeof item[k]==="string"&&item[k].length>200000)item[k]=""})};
+Object.values(copy).forEach(v=>{if(Array.isArray(v))v.forEach(scrub)});
+return copy}
+
+function cacheDbLocally(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(stripHeavyCacheFields(db)));
+return true}catch(err){console.warn("local cache skipped",err);
+try{localStorage.removeItem(STORAGE_KEY)}catch{}
+return false}}
+
+function deferLocalCache(){const run=()=>cacheDbLocally();
+if("requestIdleCallback" in window)requestIdleCallback(run,{timeout:2500});
+else setTimeout(run,80)}
+
+function loadDb(){try{return normalizeDb(JSON.parse(localStorage.getItem(STORAGE_KEY))||seed())}catch{return normalizeDb(seed())}}
+
+function normalizeLoginName(username){return String(username||"").trim().toLowerCase().replace(/\s+/g,".").replace(/[^a-z0-9._-]/g,"").replace(/\.+/g,".").replace(/^\.+|\.+$/g,"")}
+
+function usernameToSupabaseEmail(username){return `${normalizeLoginName(username)}@social.stv.internal`}
+
+function loginMatches(account,input){const u=String(input||"").trim().toLowerCase();
+const username=String(account.username||"").trim().toLowerCase();
+const email=String(account.email||"").trim().toLowerCase();
+const internal=usernameToSupabaseEmail(account.username);
+return u===username||u===email||u===internal}
+
+function findLoginAccount(input,password){return db.users.find(a=>loginMatches(a,input)&&a.password===password&&a.active==="active")}
+
+function findAccountByIdentity(input){return db.users.find(a=>loginMatches(a,input)&&a.active==="active")}
+
+function errorText(err){try{if(!err)return "ไม่พบรายละเอียด error";
+if(typeof err==="string")return err;
+const parts=[];
+["message","error_description","error","code","status","statusText","details","hint"].forEach(k=>{if(err[k])parts.push(`${k}: ${err[k]}`)});
+if(err.body)parts.push(typeof err.body==="string"?err.body:JSON.stringify(err.body));
+if(err.sdk_error)parts.push("sdk: "+err.sdk_error);
+if(parts.length)return parts.join(" | ");
+const names=Object.getOwnPropertyNames(err||{});
+if(names.length)return names.map(k=>`${k}: ${err[k]}`).join(" | ");
+const json=JSON.stringify(err);
+return json&&json!=="{}"?json:String(err)}catch{return String(err)}}
+
+function save(){scheduleCloudSave();
+deferLocalCache()}
+
+function scheduleCloudSave(){if(!cloudReady||!cloudUser)return;
+clearTimeout(cloudSaveTimer);
+cloudSaveTimer=setTimeout(()=>cloudSave(),650)}
+
+function supabaseHeaders(extra={}){return {"apikey":SUPABASE_PUBLISHABLE_KEY,"authorization":`Bearer ${cloudAccessToken||SUPABASE_PUBLISHABLE_KEY}`,...extra}}
+
+async function supabaseRest(path,options={}){const res=await fetch(`${SUPABASE_URL}${path}`,{...options,headers:supabaseHeaders(options.headers||{})});
+const text=await res.text();
+let body=null;
+try{body=text?JSON.parse(text):null}catch{body=text}
+if(!res.ok){throw {message:body?.message||body?.msg||body?.error_description||body?.error||text||`HTTP ${res.status}`,code:body?.code||res.status,details:body?.details,hint:body?.hint,status:res.status,body}}
+return body}
+
+async function authRestSignIn(email,password){const res=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:"POST",headers:{"content-type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({email,password})});
+const text=await res.text();
+let body=null;
+try{body=text?JSON.parse(text):null}catch{body=text}
+if(!res.ok){const msg=body?.msg||body?.message||body?.error_description||body?.error||text||`HTTP ${res.status}`;
+throw {message:msg,status:res.status,statusText:res.statusText,body}}
+if(!body?.access_token||!body?.user)throw {message:"Supabase Auth ไม่ส่ง session กลับมา",status:res.status,body};
+return body}
+
+async function authRestRefresh(refreshToken){const res=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,{method:"POST",headers:{"content-type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({refresh_token:refreshToken})});
+const text=await res.text();
+let body=null;
+try{body=text?JSON.parse(text):null}catch{body=text}
+if(!res.ok){const msg=body?.msg||body?.message||body?.error_description||body?.error||text||`HTTP ${res.status}`;
+throw {message:msg,status:res.status,statusText:res.statusText,body}}
+if(!body?.access_token||!body?.user)throw {message:"Supabase Auth refresh ไม่ส่ง session กลับมา",status:res.status,body};
+return body}
+
+function persistCloudSession(username=""){try{if(cloudAccessToken&&cloudRefreshToken&&cloudUser)localStorage.setItem(SESSION_KEY,JSON.stringify({access_token:cloudAccessToken,refresh_token:cloudRefreshToken,user:cloudUser,username,at:Date.now()}))}catch(err){console.warn("persist session skipped",err)}}
+
+function clearCloudSession(){try{localStorage.removeItem(SESSION_KEY)}catch{}}
+
+async function cloudSignIn(username,password){const email=String(username||"").includes("@")?String(username).trim().toLowerCase():usernameToSupabaseEmail(username);
+try{const authData=await authRestSignIn(email,password);
+cloudAccessToken=authData.access_token;
+cloudRefreshToken=authData.refresh_token||"";
+cloudUser=authData.user;
+cloudReady=true;
+setTimeout(async()=>{try{const client=await getSupabaseClient();
+await client.auth.setSession({access_token:cloudAccessToken,refresh_token:cloudRefreshToken})}catch{}},0);
+return authData.user}catch(err){
+throw err}}
+
+async function cloudPull(){if(!cloudReady)return false;
+const rows=await supabaseRest("/rest/v1/app_state?id=eq.main&select=data,updated_at",{method:"GET"});
+const row=Array.isArray(rows)?rows[0]:rows;
+if(row?.updated_at)lastCloudUpdate=row.updated_at;
+if(row?.data&&Object.keys(row.data).length>3){db=normalizeDb(row.data);
+deferLocalCache();
+return true}
+await cloudSave(true);
+return false}
+
+async function cloudSave(force=false){if(!cloudReady||!cloudUser||cloudSaving)return;
+cloudSaving=true;
+try{
+const payload=stripHeavyCacheFields(db);
+delete payload.logs;
+await supabaseRest("/rest/v1/app_state",{method:"POST",headers:{"content-type":"application/json","prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:"main",data:payload,updated_by:cloudUser.id,updated_at:new Date().toISOString()})});
+lastCloudUpdate=new Date().toISOString();
+if(force)toast("เชื่อมข้อมูล Supabase แล้ว");
+return true}catch(err){console.warn("cloud sync failed",err);
+if(force)toast("เชื่อม Supabase ไม่สำเร็จ: "+err.message);
+return false}finally{cloudSaving=false}}
+
+async function saveAndSync(successMessage="บันทึกขึ้น Supabase แล้ว"){
+if(!cloudReady||!cloudUser){toast("ยังไม่เชื่อม Supabase จึงยังไม่บันทึกกลาง");
+return false}
+const ok=await cloudSave(false);
+if(ok)deferLocalCache();
+toast(ok?successMessage:"บันทึกขึ้น Supabase ไม่สำเร็จ กรุณาลองใหม่");
+return ok}
+
+function cleanFileName(name){return String(name||"file").toLowerCase().replace(/[^a-z0-9._-]+/g,"-").replace(/-+/g,"-").slice(0,80)||"file"}
+
+async function uploadDesignAsset(bucket,file,prefix){if(!cloudReady||!cloudUser)throw new Error("ยังไม่เชื่อม Supabase");
+const path=`${cloudUser.id}/${prefix}-${Date.now()}-${cleanFileName(file.name)}`;
+const res=await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path}`,{method:"POST",headers:supabaseHeaders({"content-type":file.type||"application/octet-stream","x-upsert":"false"}),body:file});
+const text=await res.text();
+if(!res.ok){let body=null;
+try{body=text?JSON.parse(text):null}catch{body=text}
+throw {message:body?.message||body?.error||text||`HTTP ${res.status}`,status:res.status,body}}
+return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${path}`}
+
+function loadImageElement(src){return new Promise((resolve,reject)=>{const img=new Image();
+img.onload=()=>resolve(img);
+img.onerror=reject;
+img.src=src})}
+
+async function compressImageFile(file,{maxWidth=1920,maxHeight=1080,quality=.82,prefix="image"}={}){if(!file?.type?.startsWith("image/"))return file;
+if(file.size<450000)return file;
+const src=URL.createObjectURL(file);
+try{const img=await loadImageElement(src);
+let {width,height}=img;
+const scale=Math.min(1,maxWidth/width,maxHeight/height);
+width=Math.max(1,Math.round(width*scale));
+height=Math.max(1,Math.round(height*scale));
+const canvas=document.createElement("canvas");
+canvas.width=width;
+canvas.height=height;
+const ctx=canvas.getContext("2d");
+ctx.imageSmoothingQuality="high";
+ctx.drawImage(img,0,0,width,height);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+if(!blob||blob.size>=file.size)return file;
+return new File([blob],`${prefix}-${Date.now()}.jpg`,{type:"image/jpeg"})}finally{URL.revokeObjectURL(src)}}
+
+async function dataUrlToFile(dataUrl,name){const res=await fetch(dataUrl);
+const blob=await res.blob();
+return new File([blob],name,{type:blob.type||"image/png"})}
+
+async function migrateDesignAssetsToStorage(){if(!cloudReady||!cloudUser)return;
+for(const b of db.banners||[]){if(String(b.image||"").startsWith("data:")){const file=await dataUrlToFile(b.image,b.fileName||`${b.id||"banner"}.png`);
+const compact=await compressImageFile(file,{maxWidth:1800,maxHeight:900,quality:.84,prefix:"front-banner"});
+b.image=await uploadDesignAsset("banners",compact,"front-banner-migrated");
+b.storage="supabase"}}
+if(String(db.settings?.loginBgImage||"").startsWith("data:")){const file=await dataUrlToFile(db.settings.loginBgImage,"login-background.png");
+const compact=await compressImageFile(file,{maxWidth:1800,maxHeight:1200,quality:.82,prefix:"login-background"});
+db.settings.loginBgImage=await uploadDesignAsset("banners",compact,"login-background-migrated")}
+if(String(db.settings?.popupImage||"").startsWith("data:")){const file=await dataUrlToFile(db.settings.popupImage,"welcome-popup.png");
+const compact=await compressImageFile(file,{maxWidth:1200,maxHeight:1600,quality:.86,prefix:"welcome-popup"});
+db.settings.popupImage=await uploadDesignAsset("banners",compact,"welcome-popup-migrated")}
+if(db.menuCovers){for(const key of Object.keys(db.menuCovers)){if(String(db.menuCovers[key]||"").startsWith("data:")){const file=await dataUrlToFile(db.menuCovers[key],`menu-${key}.png`);
+const compact=await compressImageFile(file,{maxWidth:1000,maxHeight:760,quality:.84,prefix:`menu-${key}`});
+db.menuCovers[key]=await uploadDesignAsset("menu-covers",compact,`menu-${key}-migrated`)}}}}
+
+function deviceId(){try{let v=localStorage.getItem(DEVICE_KEY);
+if(!v){v=`dev_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,10)}`;
+localStorage.setItem(DEVICE_KEY,v)}
+return v}catch{return `temp_${Date.now().toString(36)}`}}
+
+function deviceLabel(){return /iPad|iPhone|Android|Mobi/i.test(navigator.userAgent)?"Mobile/Tablet":"Desktop"}
+
+async function touchPresence(showNotice=false){if(!cloudReady||!cloudUser||!session)return;
+const now=new Date().toISOString();
+const body={device_id:deviceId(),user_id:cloudUser.id,username:session.username||session.email||"",full_name:session.name||"",role:session.role||"",device_label:deviceLabel(),last_seen:now};
+try{await supabaseRest("/rest/v1/active_sessions",{method:"POST",headers:{"content-type":"application/json","prefer":"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(body)});
+const since=new Date(Date.now()-90000).toISOString();
+const rows=await supabaseRest(`/rest/v1/active_sessions?last_seen=gte.${encodeURIComponent(since)}&select=device_id,full_name,username,device_label,last_seen`,{method:"GET"});
+const others=(Array.isArray(rows)?rows:[]).filter(r=>r.device_id!==body.device_id);
+if(others.length){const names=others.slice(0,3).map(r=>r.full_name||r.username||"ผู้ใช้อื่น").join(", ");
+const key=others.map(r=>r.device_id).sort().join("|");
+if(showNotice||key!==lastPresenceNotice){lastPresenceNotice=key;
+toast(`${names} กำลังใช้งานอยู่`)}}else if(showNotice){toast("คุณกำลังเข้าใช้งานระบบอยู่")}}catch(err){console.warn("presence skipped",err)}}
+
+function startPresence(){stopPresence();
+touchPresence(true);
+presenceTimer=setInterval(()=>touchPresence(false),30000)}
+
+function stopPresence(){if(presenceTimer)clearInterval(presenceTimer);
+presenceTimer=null}
+
+async function startRealtimeSync(){if(!cloudReady)return;
+let client=null;
+try{client=await getSupabaseClient()}catch(err){console.warn("realtime skipped; Supabase SDK unavailable",err);
+return}
+if(realtimeChannel){try{await client.removeChannel(realtimeChannel)}catch{}}
+realtimeChannel=client.channel("social-stv-app-state")
+.on("postgres_changes",{event:"UPDATE",schema:"public",table:"app_state",filter:"id=eq.main"},async payload=>{
+if(cloudSaving)return;
+const updatedAt=payload.new?.updated_at||"";
+if(updatedAt&&updatedAt===lastCloudUpdate)return;
+try{await cloudPull();
+renderFront();
+renderAdmin();
+toast("มีข้อมูลใหม่จากผู้ใช้อื่น รีเฟรชให้แล้ว")}catch(err){console.warn("realtime pull failed",err)}
+})
+.subscribe(status=>{if(status==="SUBSCRIBED")toast("เปิด realtime sync แล้ว")})}
+
+async function checkCloudUpdates(){if(!cloudReady||cloudSaving)return;
+try{const rows=await supabaseRest("/rest/v1/app_state?id=eq.main&select=updated_at",{method:"GET"});
+const row=Array.isArray(rows)?rows[0]:rows;
+const updatedAt=row?.updated_at||"";
+if(updatedAt&&updatedAt!==lastCloudUpdate){await cloudPull();
+applyLoginBackground();
+renderFront();
+renderAdmin();
+toast("มีข้อมูลใหม่จากผู้ใช้อื่น อัปเดตให้แล้ว")}}catch(err){console.warn("cloud poll skipped",err)}}
+
+function startCloudPolling(){stopCloudPolling();
+cloudPollTimer=setInterval(()=>checkCloudUpdates(),12000)}
+
+function stopCloudPolling(){if(cloudPollTimer)clearInterval(cloudPollTimer);
+cloudPollTimer=null}
+
+async function stopRealtimeSync(){try{if(realtimeChannel){const client=await getSupabaseClient();
+await client.removeChannel(realtimeChannel)}}catch{}realtimeChannel=null}
+
+async function manualRefreshData(){if(!cloudReady)return toast("ยังไม่เชื่อม Supabase กรุณา logout แล้ว login ใหม่ด้วยบัญชี Supabase");
+try{const pulled=await cloudPull();
+renderFront();
+renderAdmin();
+toast(pulled?"รีเฟรชข้อมูลจาก Supabase แล้ว":"ยังไม่มีข้อมูลกลาง ใช้ข้อมูลเครื่องนี้เป็นชุดเริ่มต้น")}catch(err){toast("รีเฟรชข้อมูลไม่สำเร็จ: "+err.message)}}
+
+const $=id=>document.getElementById(id);
+
+    const teacherName=id=>db.teachers.find(t=>t.id===id)?.name||"-";
+
+    const userName=id=>db.users.find(u=>u.id===id)?.name||"-";
+
+    const moduleByKey=key=>baseModules.find(m=>m.key===key);
+
+    const moduleTitle=key=>moduleByKey(key)?.title||key;
+
+    function toast(msg){const t=$("toast");
+t.textContent=msg;
+t.classList.remove("hidden");
+setTimeout(()=>t.classList.add("hidden"),2200)}
+
+function isAdminRole(role){return ["admin","super_admin"].includes(String(role||"").toLowerCase())}
+
+function canWrite(){return session&&session.role!=="viewer"}
+
+function canAdmin(){return session&&isAdminRole(session.role)}
+
+function log(action,detail=""){db.logs.unshift({id:id("log"),time:new Date().toLocaleString("th-TH"),user:session?.name||"-",role:session?.role||"-",device:/Mobi|Android/i.test(navigator.userAgent)?"Mobile":"Desktop",action,detail});
+save()}
+
+function enterApp(acc,notice="เข้าสู่ระบบแล้ว ข้อมูลเชื่อม Supabase"){session={id:acc.id,username:acc.username,name:acc.name,email:acc.email,role:acc.role};
+$("loginView").classList.add("hidden");
+$("frontView").classList.remove("hidden");
+$("adminOpenBtn").classList.toggle("hidden",!canAdmin());
+renderFront();
+toast(notice);
+setTimeout(()=>showWelcomePopup(false),450);
+setTimeout(()=>startRealtimeSync().catch(err=>console.warn("realtime background start failed",err)),120);
+startPresence();
+startCloudPolling()}
+
+async function restoreLastSession(){let saved=null;
+try{saved=JSON.parse(localStorage.getItem(SESSION_KEY)||"null")}catch{}
+if(!saved?.refresh_token&&!saved?.access_token)return;
+$("loginMsg").textContent="กำลังกู้คืน session ล่าสุด...";
+try{cloudAccessToken=saved.access_token||"";
+cloudRefreshToken=saved.refresh_token||"";
+cloudUser=saved.user||null;
+cloudReady=!!cloudAccessToken&&!!cloudUser;
+try{await cloudPull()}catch(err){if(!cloudRefreshToken)throw err;
+const refreshed=await authRestRefresh(cloudRefreshToken);
+cloudAccessToken=refreshed.access_token;
+cloudRefreshToken=refreshed.refresh_token||cloudRefreshToken;
+cloudUser=refreshed.user;
+cloudReady=true;
+persistCloudSession(saved.username||cloudUser.email||"");
+await cloudPull()}
+const acc=findAccountByIdentity(saved.username||cloudUser.email||cloudUser.user_metadata?.login_name);
+if(!acc)throw new Error("ไม่พบผู้ใช้ในข้อมูลระบบ");
+enterApp(acc,"กลับเข้าสู่ระบบล่าสุดแล้ว");
+persistCloudSession(acc.username||acc.email)}catch(err){console.warn("restore session failed",err);
+clearCloudSession();
+cloudReady=false;
+cloudUser=null;
+cloudAccessToken="";
+cloudRefreshToken="";
+$("loginMsg").textContent=""}}
+
+async function login(e){e.preventDefault();
+const u=$("loginUser").value.trim().toLowerCase();
+const p=$("loginPass").value;
+$("loginMsg").textContent="กำลังเข้าสู่ระบบ Supabase และดึงข้อมูลกลาง...";
+let acc=null;
+try{await cloudSignIn(u,p)}catch(err){cloudReady=false;
+cloudUser=null;
+const msg=errorText(err);
+$("loginMsg").textContent="ยังไม่เชื่อม Supabase Auth: "+msg+" | ต้องรัน SQL สร้างบัญชีให้สำเร็จก่อน";
+toast("ยังไม่เชื่อม Supabase Auth: "+msg);
+return}
+try{await cloudPull();
+acc=findLoginAccount(u,p)}catch(err){const msg=errorText(err);
+$("loginMsg").textContent="Supabase Auth เข้าได้แล้ว แต่ฐานข้อมูลกลางยังไม่พร้อม: "+msg+" | ให้รัน RUN_SQL_ONLY_READY.sql";
+toast("ฐานข้อมูลกลางยังไม่พร้อม: "+msg);
+return}
+if(!acc){$("loginMsg").textContent="เข้าสู่ Supabase ได้แล้ว แต่ไม่พบข้อมูลผู้ใช้ในระบบ ให้รัน RUN_SQL_ONLY_READY.sql หรือ FIX_SUPER_ADMIN_LOGIN.sql";
+return}
+try{if($("rememberLogin")?.checked)localStorage.setItem("social-stv-remember-user",$("loginUser").value.trim());
+else localStorage.removeItem("social-stv-remember-user")}catch(err){console.warn("remember login skipped",err)}
+persistCloudSession(acc.username||acc.email);
+log("login","เข้าสู่ระบบพร้อม Supabase sync");
+enterApp(acc,"เข้าสู่ระบบแล้ว ข้อมูลเชื่อม Supabase")}
+
+async function logout(){if(session)log("logout","ออกจากระบบ");
+stopPresence();
+stopCloudPolling();
+if(cloudReady)setTimeout(async()=>{try{const client=await getSupabaseClient();
+await stopRealtimeSync();
+await client.auth.signOut()}catch{}},0);
+clearCloudSession();
+cloudReady=false;
+cloudUser=null;
+cloudAccessToken="";
+cloudRefreshToken="";
+session=null;
+$("frontView").classList.add("hidden");
+$("adminView").classList.add("hidden");
+$("loginView").classList.remove("hidden");
+applyLoginBackground()}
+
+function renderTeacherOptions(){$("teacherFilter").innerHTML='<option value="all">ครูทุกท่าน</option>'+db.teachers.map(t=>`<option value="${t.id}">${t.name}</option>`).join("");
+$("teacherFilter").value=currentTeacher}
+let bannerIndex=0;
+
+function activeBanners(){return (db.banners||[]).filter(b=>b.active!=="ไม่")}
+
+function applyLoginBackground(){const login=$("loginView");
+if(!login)return;
+const s=db.settings||{};
+const type=s.loginBgType||"gradient";
+const color=s.loginBgColor||"#eef4fb";
+let layer="linear-gradient(135deg,rgba(31,104,214,.16),rgba(15,143,115,.11),rgba(178,58,91,.09))";
+if(type==="color")layer=color;
+if(type==="image"&&s.loginBgImage)layer=`url('${s.loginBgImage}')`;
+login.style.setProperty("--login-bg-base",color);
+login.style.setProperty("--login-bg-layer",layer);
+login.style.setProperty("--login-bg-opacity",String(Math.max(0,Math.min(100,Number(s.loginBgOpacity??95)))/100));
+login.style.setProperty("--login-bg-blur",`${Math.max(0,Math.min(30,Number(s.loginBgBlur??0)))}px`);
+login.style.setProperty("--login-bg-wash",String(Math.max(0,Math.min(90,Number(s.loginBgWash??16)))/100));
+login.style.setProperty("--login-card-alpha",String(Math.max(35,Math.min(100,Number(s.loginCardOpacity??76)))/100))}
+
+function settingsDraftFromForm(){return {
+loginBgType:$("setLoginBgType")?.value||db.settings.loginBgType||"gradient",
+loginBgColor:$("setLoginBgColor")?.value||db.settings.loginBgColor||"#eef4fb",
+loginBgImage:db.settings.loginBgImage||"",
+loginBgOpacity:Number($("setLoginBgOpacity")?.value??db.settings.loginBgOpacity??95),
+loginBgBlur:Number($("setLoginBgBlur")?.value??db.settings.loginBgBlur??0),
+loginBgWash:Number($("setLoginBgWash")?.value??db.settings.loginBgWash??16),
+loginCardOpacity:Number($("setLoginCardOpacity")?.value??db.settings.loginCardOpacity??76)
+}}
+
+function paintLoginPreview(target,s){
+if(!target)return;
+const type=s.loginBgType||"gradient";
+const color=s.loginBgColor||"#eef4fb";
+let layer="linear-gradient(135deg,rgba(31,104,214,.16),rgba(15,143,115,.11),rgba(178,58,91,.09))";
+if(type==="color")layer=color;
+if(type==="image"&&s.loginBgImage)layer=`url('${s.loginBgImage}')`;
+target.style.setProperty("--preview-bg-base",color);
+target.style.setProperty("--preview-bg-layer",layer);
+target.style.setProperty("--preview-bg-opacity",String(Math.max(0,Math.min(100,Number(s.loginBgOpacity??95)))/100));
+target.style.setProperty("--preview-bg-blur",`${Math.max(0,Math.min(30,Number(s.loginBgBlur??0)))}px`);
+target.style.setProperty("--preview-bg-wash",String(Math.max(0,Math.min(90,Number(s.loginBgWash??16)))/100));
+target.style.setProperty("--preview-card-alpha",String(Math.max(35,Math.min(100,Number(s.loginCardOpacity??76)))/100))}
+
+function updateSettingsPreview(){
+const s=settingsDraftFromForm();
+[["loginBgOpacityValue",s.loginBgOpacity],["loginBgBlurValue",s.loginBgBlur],["loginBgWashValue",s.loginBgWash],["loginCardOpacityValue",s.loginCardOpacity]].forEach(([idValue,value])=>{const el=$(idValue);
+if(el)el.textContent=value});
+paintLoginPreview($("loginSettingsPreview"),s)}
+
+async function previewSelectedPopupFile(file){if(!file)return;
+const dataUrl=await readFileAsDataURL(file);
+let img=$("popupSettingsPreviewImage");
+const empty=$("popupSettingsPreviewEmpty");
+if(empty)empty.remove();
+if(!img){img=document.createElement("img");
+img.id="popupSettingsPreviewImage";
+img.alt="ตัวอย่าง popup";
+document.querySelector(".popup-preview-frame")?.appendChild(img)}
+if(img)img.src=dataUrl}
+
+function bindSettingsLivePreview(){
+if(!$("settingsForm"))return;
+["setLoginBgType","setLoginBgColor","setLoginBgOpacity","setLoginBgBlur","setLoginBgWash","setLoginCardOpacity"].forEach(idValue=>{
+const el=$(idValue);
+if(el)el.oninput=updateSettingsPreview});
+const imageInput=$("setLoginBgImage");
+if(imageInput)imageInput.onchange=async()=>{const file=imageInput.files?.[0];
+if(file){const dataUrl=await readFileAsDataURL(file);
+const draft=settingsDraftFromForm();
+draft.loginBgType="image";
+draft.loginBgImage=dataUrl;
+if($("setLoginBgType"))$("setLoginBgType").value="image";
+paintLoginPreview($("loginSettingsPreview"),draft)}};
+const popupInput=$("setPopupImage");
+if(popupInput)popupInput.onchange=()=>previewSelectedPopupFile(popupInput.files?.[0]);
+updateSettingsPreview()}
+
+function applyHeroBanner(){document.querySelector(".brand .eyebrow").textContent=db.settings.school||"โรงเรียนสิชลคุณาธารวิทยา";
+const banners=activeBanners();
+const b=banners.length?banners[bannerIndex%banners.length]:null;
+const hero=$("frontHero");
+const title=String(db.settings.bannerTitle??"").trim();
+const text=String(db.settings.bannerText??"").trim();
+const titleEl=document.querySelector(".hero-copy h2");
+const textEl=document.querySelector(".hero-copy p:last-child");
+titleEl.textContent=title;
+textEl.textContent=text;
+titleEl.classList.toggle("hidden",!title);
+textEl.classList.toggle("hidden",!text);
+hero.style.background=b?.image?`url('${b.image}') center/cover`:"linear-gradient(135deg,#d9e9ff,#f7fbff 45%,#ccefe6)";
+$("heroDots").innerHTML=(banners.length?banners:[{}]).map((_,i)=>`<span class="hero-dot ${banners.length&&i===bannerIndex%banners.length?"active":""}">
+</span>`).join("")}
+
+function shouldShowWelcomePopup(force=false){const s=db.settings||{};
+if(force)return !!s.popupImage;
+if(s.popupEnabled!=="ใช่"||!s.popupImage)return false;
+if(s.popupFrequency==="วันละครั้ง"){try{const key=new Date().toISOString().slice(0,10);
+if(localStorage.getItem(POPUP_SEEN_KEY)===key)return false;
+localStorage.setItem(POPUP_SEEN_KEY,key)}catch{}}
+return true}
+
+function showWelcomePopup(force=false){if(!shouldShowWelcomePopup(force))return;
+const s=db.settings||{};
+const img=$("welcomePopupImage");
+const link=$("welcomePopupLink");
+if(!img||!link)return;
+img.src=s.popupImage;
+const href=String(s.popupLink||"").trim();
+if(href){link.href=href;
+link.style.pointerEvents="auto"}else{link.removeAttribute("href");
+link.style.pointerEvents="none"}
+$("welcomePopup").classList.remove("hidden")}
+
+function closeWelcomePopup(){$("welcomePopup")?.classList.add("hidden")}
+
+function previewWelcomePopup(){showWelcomePopup(true)}
+
+function moduleSubmenus(m){
+      const common=["รับเข้าเอกสาร","ตรวจสอบความครบถ้วน","รออนุมัติ","เผยแพร่/แชร์ภายใน","ดาวน์โหลด","รายงานสรุป","ประวัติการแก้ไข","ไฟล์แนบ"];
+
+      const extra={
+        calendar:["มุมมองรายเดือน","มุมมองรายการ","งานใกล้ครบกำหนด","แจ้งเตือนครู","รายงานปฏิทิน"],
+        news:["ข่าวเร่งด่วน","ประกาศปักหมุด","ร่างประกาศ","เผยแพร่แล้ว","ไฟล์แนบข่าว","ประวัติประกาศ"],
+        forum:["ถาม-ตอบ","แชร์สื่อการสอน","แลกเปลี่ยนไฟล์","กระทู้รอตอบ","กระทู้ปักหมุด","คลังคำตอบ"],
+        gallery:["ภาพปกกิจกรรม","อัลบั้มกิจกรรม","รูปภาพจากอุปกรณ์","แยกปีการศึกษา","รายงานกิจกรรม","ดาวน์โหลดภาพ"],
+        personnel:["รายชื่อครูทั้งหมด","ข้อมูลส่วนตัว","เบอร์โทร / อีเมล","วิชาและระดับชั้นที่สอน","ตารางสอน","ภาระงานพิเศษ","วันลา / สถิติการลา","ประวัติการอบรม","เอกสารประจำตัว","รูปโปรไฟล์"],
+        project_tracking:["โครงการทั้งหมด","โครงการประจำปี","แผนปฏิบัติการ","ปฏิทินกิจกรรม","งบประมาณ","ความก้าวหน้า (%)","รออนุมัติ","รายงานสรุป"],
+        certificates:["อัปโหลดเกียรติบัตร","แยกตามปีการศึกษา","แยกตามประเภท","ประวัติการอบรม","วPA","ดาวน์โหลดไฟล์","รวมชั่วโมงอบรม","Export PDF"],
+        supervision:["ปฏิทินนิเทศ","แผนการนิเทศ","แบบประเมิน","รายงานผล","ข้อเสนอแนะ","ภาพกิจกรรม","สรุปผลการนิเทศ","ไฟล์แนบ"]
+      }[m.key]||[];
+
+      return [...new Set([...(m.subs||[]),...extra,...common])];
+
+    }
+
+function isOperationalLabel(label){return ["รับเข้าเอกสาร","ตรวจสอบความครบถ้วน","รออนุมัติ","เผยแพร่/แชร์ภายใน","ดาวน์โหลด","รายงานสรุป","ประวัติการแก้ไข","ไฟล์แนบ","มุมมองรายเดือน","มุมมองรายการ","งานใกล้ครบกำหนด","แจ้งเตือนครู","รายงานปฏิทิน","Export PDF"].includes(label)}
+
+function activeWorkLabel(){return frontQuery&&frontQuery!=="ทั้งหมด"?frontQuery:"ภาพรวมทั้งหมด"}
+
+function moduleCollection(moduleKey){return moduleByKey(moduleKey)?.collection||"documents"}
+
+function openModuleSubmenu(moduleKey,label){currentModule=moduleKey;
+frontQuery=label==="ทั้งหมด"?"":label;
+renderFront();
+setTimeout(()=>document.querySelector(".active-work")?.scrollIntoView({behavior:"smooth",block:"start"}),30);
+toast(label==="ทั้งหมด"?"แสดงข้อมูลทั้งหมด":"เปิดแฟ้ม: "+label)}
+
+function actionDefaults(moduleKey){
+      const m=moduleByKey(moduleKey)||moduleByKey("central_docs");
+
+      const sub=frontQuery&&!isOperationalLabel(frontQuery)&&frontQuery!=="ทั้งหมด"?frontQuery:(m.subs?.[0]||"ทั่วไป");
+
+      if(m.collection==="documents")return {module:m.key,subcategory:sub,owner:db.teachers[0]?.id,academicYear:"2569",grade:"ทั้งหมด",subject:m.title,status:"เผยแพร่",tags:sub,date:today()};
+
+      if(m.collection==="projects")return {owner:db.teachers[0]?.id,academicYear:"2569",status:"ร่าง",budget:0,used:0,progress:0,startDate:today(),endDate:today()};
+
+      if(m.collection==="events")return {type:"ประชุม",date:today(),time:"09:00",owner:db.teachers[0]?.id};
+
+      if(m.collection==="news")return {category:"ข่าวสารกลุ่มสาระ",date:today(),pinned:"ไม่"};
+
+      if(m.collection==="threads")return {category:frontQuery&&!isOperationalLabel(frontQuery)?frontQuery:"ถาม-ตอบ",author:db.teachers[0]?.id,replies:0};
+
+      if(m.collection==="albums")return {academicYear:"2569",category:frontQuery&&!isOperationalLabel(frontQuery)?frontQuery:"กิจกรรมโครงการ",date:today()};
+
+      if(m.collection==="certificates")return {teacher:db.teachers[0]?.id,academicYear:"2569",category:"อบรม",hours:0,issuedDate:today()};
+
+      if(m.collection==="supervisions")return {teacher:db.teachers[0]?.id,supervisor:session?.name||"",date:today(),score:0};
+
+      return {};
+
+    }
+
+function quickAddForModule(moduleKey){const m=moduleByKey(moduleKey);
+if(!m)return toast("ไม่พบเมนูนี้");
+if(m.collection==="teachers"&&!canAdmin())return toast("เฉพาะ Admin เพิ่ม/แก้ไขข้อมูลครูได้");
+openRecordForm(m.collection,null,actionDefaults(moduleKey))}
+
+function createNotificationForModule(moduleKey){const m=moduleByKey(moduleKey);
+openRecordForm("notifications",null,{title:`แจ้งเตือน: ${m?.title||"ระบบ"}`,target:"Teacher",type:"เอกสารใหม่",dueDate:today(),body:`มีรายการงานในเมนู ${m?.title||""} / ${activeWorkLabel()}`})}
+
+function moduleRows(moduleKey){
+      const m=moduleByKey(moduleKey);
+if(!m)return [];
+
+      const rows=clone(db[m.collection]||[]);
+
+      return m.collection==="documents"?rows.filter(r=>r.module===moduleKey):rows;
+
+    }
+
+function viewModuleReport(moduleKey){
+      const m=moduleByKey(moduleKey);
+const rows=moduleRows(moduleKey);
+const docs=m.collection==="documents"?rows:db.documents.filter(d=>d.module===moduleKey);
+
+      const body=`<section class="official-detail">
+<div class="formal-header">
+<p class="eyebrow">${db.settings.school}</p>
+<h3>รายงานสรุป: ${m.title}</h3>
+<p class="muted">แฟ้มงาน: ${activeWorkLabel()} / วันที่ออกรายงาน ${new Date().toLocaleString("th-TH")}</p>
+</div>
+<section class="module-stats">
+<div class="stat-mini">
+<span class="muted">รายการในเมนู</span>
+<br>
+<strong>${rows.length}</strong>
+</div>
+<div class="stat-mini">
+<span class="muted">เอกสารแนบ</span>
+<br>
+<strong>${docs.filter(d=>d.file).length}</strong>
+</div>
+<div class="stat-mini">
+<span class="muted">เผยแพร่แล้ว</span>
+<br>
+<strong>${rows.filter(r=>r.status==="เผยแพร่"||r.status==="เสร็จสิ้น").length}</strong>
+</div>
+<div class="stat-mini">
+<span class="muted">ครูที่เกี่ยวข้อง</span>
+<br>
+<strong>${new Set(rows.map(r=>r.owner||r.teacher||r.author).filter(Boolean)).size}</strong>
+</div>
+</section>${tableHTML(["รายการ","ประเภท/สถานะ","ผู้เกี่ยวข้อง","ไฟล์"],rows.slice(0,10).map(r=>[recordTitle(m.collection,r),r.subcategory||r.category||r.status||r.type||"-",teacherName(r.owner||r.teacher||r.author),r.file||r.cover||"-"]))}<div class="record-actions">
+<button class="ghost" onclick="closeModal()">ปิด</button>
+<button class="secondary" onclick="exportCurrentFront()">Export ข้อมูลชุดนี้</button>
+<button class="primary" onclick="quickAddForModule('${moduleKey}')">เพิ่มรายการใหม่</button>
+</div>
+</section>`;
+
+      openModal("รายงานสรุปเมนู",body);
+
+    }
+
+function submenuBlueprint(m,label){
+      const active=(label&&label!=="ทั้งหมด")?label:"ภาพรวมทั้งหมด";
+      const moduleGuides={
+        personnel:{short:"จัดการประวัติครู ตารางสอน ภาระงาน วันลา และเอกสารประจำตัว",focus:"ฐานข้อมูลบุคลากรของกลุ่มสาระต้องค้นหาและตรวจสอบได้รวดเร็ว",required:["รูปโปรไฟล์และข้อมูลติดต่อ","วิชา/ระดับชั้นที่สอน","ตารางสอน ภาระงานพิเศษ และสถิติวันลา","เอกสารประจำตัวหรือไฟล์แนบ"],tasks:["ตรวจความครบถ้วนของข้อมูลรายบุคคล","อัปเดตรูปภาพและช่องทางติดต่อ","แนบเอกสารประจำตัวหรือประวัติอบรม","ส่งออก Excel/PDF เพื่อรายงานหัวหน้ากลุ่มสาระ"],outputs:["ทะเบียนครูฉบับล่าสุด","ไฟล์เอกสารประจำตัวพร้อมดาวน์โหลด","ประวัติอบรมและสถิติวันลาที่ตรวจสอบได้"]},
+        plc:{short:"รวบรวมกำหนดการ วาระ รายงานประชุม ไฟล์แนบ และ Best Practice",focus:"งาน PLC ต้องมีหลักฐานก่อนประชุม ระหว่างประชุม และหลังประชุมครบชุด",required:["หนังสือเชิญประชุมและกำหนดการ","วาระ/รายงานการประชุม","ภาพกิจกรรมและไฟล์ประกอบ","สรุปผล PLC หรือ Best Practice"],tasks:["สร้างหรืออัปโหลดเอกสารประชุม","แยกไฟล์ตามครั้งประชุมและปีการศึกษา","ตรวจรายงานการประชุมย้อนหลัง","เผยแพร่ไฟล์ให้ครูในกลุ่มสาระดาวน์โหลด"],outputs:["แฟ้ม PLC รายครั้ง","รายงานประชุมพร้อมไฟล์แนบ","คลัง Best Practice ของกลุ่มสาระ"]},
+        project_reports:{short:"แยกเอกสารโครงการก่อนดำเนินงาน ระหว่างดำเนินงาน และหลังดำเนินงาน",focus:"โครงการต้องติดตามเอกสารได้ตั้งแต่เสนอของบจนถึงรายงานสรุป",required:["เสนอโครงการและงบประมาณ","ปฏิทินดำเนินงาน","เอกสารเบิกจ่าย/แบบประเมิน","รายงานสรุปและไฟล์ PDF"],tasks:["บันทึกสถานะร่าง/ดำเนินการ/เสร็จสิ้น","แนบภาพกิจกรรมและหลักฐานเบิกจ่าย","ติดตามไฟล์ที่ยังขาด","สรุปผลเพื่อส่งงานประกันคุณภาพ"],outputs:["แฟ้มรายงานโครงการครบวงจร","สถานะโครงการที่ตรวจสอบได้","รายงานหลังดำเนินงานพร้อมดาวน์โหลด"]},
+        project_tracking:{short:"ติดตามจำนวนโครงการ งบประมาณ ปฏิทินกิจกรรม และความก้าวหน้า",focus:"ผู้ดูแลต้องเห็นภาพรวมโครงการทั้งปีและความคืบหน้าแบบทันที",required:["แผนปฏิบัติการประจำปี","งบประมาณตั้งต้นและงบใช้จริง","เปอร์เซ็นต์ความก้าวหน้า","ปฏิทินกิจกรรมโครงการ"],tasks:["อัปเดตความก้าวหน้าโครงการ","ตรวจงบประมาณคงเหลือ","แยกโครงการตามสถานะ","เปิดรายงาน dashboard เพื่อประชุมกลุ่มสาระ"],outputs:["Dashboard โครงการ","สรุปงบประมาณใช้จริง","รายการรอดำเนินการ/เสร็จสิ้น"]},
+        certificates:{short:"จัดเก็บเกียรติบัตร แยกปี ประเภท วPA และรวมชั่วโมงอบรม",focus:"ครูต้องค้นหาเกียรติบัตรและชั่วโมงอบรมได้เร็ว ใช้ประกอบ PA/วPA",required:["ไฟล์เกียรติบัตร PDF/รูปภาพ","ปีการศึกษาและประเภทกิจกรรม","จำนวนชั่วโมงอบรม","ผู้เกี่ยวข้องหรือเจ้าของไฟล์"],tasks:["อัปโหลดเกียรติบัตรรายครู","ตรวจประเภทและปีการศึกษา","รวมชั่วโมงอบรมอัตโนมัติจากรายการ","Export PDF เพื่อใช้ประกอบแฟ้ม"],outputs:["แฟ้มเกียรติบัตรรายครู","สรุปชั่วโมงอบรม","รายการ วPA/PA พร้อมค้นหา"]},
+        supervision:{short:"จัดการปฏิทินนิเทศ แผน แบบประเมิน รายงานผล และข้อเสนอแนะ",focus:"หลักฐานนิเทศต้องเชื่อมตั้งแต่แผนการนิเทศจนถึงข้อเสนอแนะหลังสังเกตการสอน",required:["ปฏิทินและแผนการนิเทศ","แบบประเมิน Word/PDF","รายงานผลและคะแนน","ภาพกิจกรรม/ข้อเสนอแนะ"],tasks:["บันทึกกำหนดนิเทศรายครู","แนบแบบประเมินและรายงานผล","สรุปข้อเสนอแนะเพื่อพัฒนา","ออกรายงานผลนิเทศของกลุ่มสาระ"],outputs:["แฟ้มนิเทศรายครู","รายงานผลพร้อมคะแนน","ข้อเสนอแนะเพื่อพัฒนาการสอน"]},
+        central_docs:{short:"คลังเอกสารกลาง หลักสูตร งานวิชาการ แบบฟอร์ม หนังสือราชการ และสื่อ",focus:"เอกสารกลางต้องเป็นที่เดียวที่ครูค้นหา ดาวน์โหลด และใช้ซ้ำได้",required:["ไฟล์ Word/Excel/PDF/PowerPoint/ZIP","หมวดหลักสูตร งานวิชาการ แบบฟอร์ม หรือหนังสือราชการ","เจ้าของไฟล์และปีการศึกษา","แท็กสำหรับค้นหา"],tasks:["อัปโหลดไฟล์กลางจากอุปกรณ์","จัดหมวดหมู่และใส่แท็ก","ตรวจไฟล์ซ้ำหรือไฟล์หมดอายุ","เผยแพร่ให้ครูดาวน์โหลด"],outputs:["คลังเอกสารกลางพร้อมค้นหา","ไฟล์แบบฟอร์มฉบับล่าสุด","ประวัติการแก้ไขและดาวน์โหลด"]},
+        lesson_plans:{short:"แผนการสอน ใบงาน ใบความรู้ แบบทดสอบ และสื่อแยกตามระดับชั้น/สาระ",focus:"ครูต้องเข้าถึงสื่อการสอนตามชั้นและรายวิชาได้จริง",required:["แผนการจัดการเรียนรู้","PowerPoint/ใบงาน/ใบความรู้","แบบทดสอบหรือเฉลย","ระดับชั้น รายวิชา และปีการศึกษา"],tasks:["แยกไฟล์ตาม ม.1-ม.6 และรายวิชา","อัปโหลดชุดสื่อประกอบการสอน","ค้นหาตามครู/ชั้น/สาระ","ดาวน์โหลดชุดไฟล์เพื่อใช้สอน"],outputs:["แฟ้มแผนการสอนรายชั้น","ชุดสื่อการสอนครบไฟล์","คลังใบงานและแบบทดสอบ"]},
+        exams:{short:"ข้อสอบกลางภาค ปลายภาค Blueprint เฉลย วิเคราะห์ข้อสอบ O-NET และ NT",focus:"คลังข้อสอบต้องค้นหาตามชั้น รายวิชา และปีการศึกษาได้",required:["ไฟล์ข้อสอบและเฉลย","Blueprint หรือวิเคราะห์ข้อสอบ","ระดับชั้น/รายวิชา/ปีการศึกษา","สถานะเผยแพร่หรือรอตรวจ"],tasks:["อัปโหลดข้อสอบและ blueprint","ตรวจความครบถ้วนของเฉลย","แยกตามระดับชั้นและรายวิชา","ส่งออกข้อมูลเพื่อสรุปคลังข้อสอบ"],outputs:["คลังข้อสอบพร้อมค้นหา","ชุด Blueprint/เฉลยครบถ้วน","รายงานวิเคราะห์ข้อสอบ"]},
+        calendar:{short:"ปฏิทินงานกลุ่มสาระ ประชุม ส่งงาน นิเทศ กิจกรรม และวันสำคัญ",focus:"ทุกคนต้องเห็นกำหนดส่งงานและนัดหมายสำคัญร่วมกัน",required:["วันเวลาและประเภทกิจกรรม","ผู้รับผิดชอบ","รายละเอียดหรือไฟล์แนบ","สถานะแจ้งเตือน"],tasks:["บันทึกงานตามปฏิทิน","สร้างแจ้งเตือนงานใกล้ครบกำหนด","กรองตามประเภทกิจกรรม","สรุปงานประจำเดือน"],outputs:["ปฏิทินงานกลุ่มสาระ","รายการงานใกล้ครบกำหนด","แจ้งเตือนประชุม/ส่งงาน"]},
+        news:{short:"ข่าวสารกลุ่มสาระ กำหนดส่งงาน และประกาศสำคัญ",focus:"ข่าวต้องอ่านง่าย ค้นย้อนหลังได้ และแนบไฟล์ประกาศได้",required:["หัวข้อข่าวและประเภท","วันที่ประกาศ","รายละเอียดและไฟล์แนบ","สถานะปักหมุด"],tasks:["สร้างประกาศใหม่","ปักหมุดข่าวสำคัญ","แนบเอกสารประกอบ","ค้นหาข่าวย้อนหลัง"],outputs:["หน้าประกาศของกลุ่มสาระ","ประวัติข่าวสาร","ไฟล์แนบประกาศ"]},
+        forum:{short:"กระดานถามตอบ แชร์สื่อ แลกเปลี่ยนไฟล์ และติดตามคำตอบ",focus:"พื้นที่สื่อสารภายในต้องเป็นทางการและเก็บหลักฐานการแลกเปลี่ยนได้",required:["หัวข้อกระทู้","หมวดถามตอบ/แชร์สื่อ/แลกเปลี่ยนไฟล์","ผู้ตั้งกระทู้","ไฟล์แนบหรือคำตอบ"],tasks:["สร้างหัวข้อแลกเปลี่ยน","แนบไฟล์สื่อการสอน","ติดตามจำนวนคำตอบ","เก็บคลังคำตอบที่ใช้ซ้ำ"],outputs:["กระดานสนทนาภายใน","คลังสื่อที่ครูแชร์","ประวัติถามตอบ"]},
+        gallery:{short:"ภาพกิจกรรมแยกปีการศึกษา วันสำคัญ ทัศนศึกษา และโครงการ",focus:"ภาพกิจกรรมต้องจัดหมวดและค้นย้อนหลังได้เพื่อใช้ทำรายงาน",required:["รูปภาพจากอุปกรณ์","ชื่อกิจกรรมและปีการศึกษา","วันที่และรายละเอียด","หมวดกิจกรรม"],tasks:["อัปโหลดภาพกิจกรรม","แยกอัลบั้มตามปี/ประเภท","แนบภาพประกอบรายงานโครงการ","ดาวน์โหลดภาพสำหรับรายงาน"],outputs:["อัลบั้มกิจกรรมของกลุ่มสาระ","ภาพประกอบรายงาน","ประวัติกิจกรรมย้อนหลัง"]}
+      };
+      const guide=moduleGuides[m.key]||{short:"จัดการแฟ้มงาน เอกสาร สถานะ และการดาวน์โหลดของเมนูนี้",focus:"รวบรวมงานให้ค้นหาและตรวจสอบได้ในระบบเดียว",required:["ชื่อรายการและรายละเอียด","ไฟล์แนบจากอุปกรณ์","เจ้าของงานหรือผู้รับผิดชอบ","ปีการศึกษาและสถานะ"],tasks:["เพิ่มข้อมูลใหม่","ตรวจความครบถ้วน","เผยแพร่ภายใน","Export รายงาน"],outputs:["แฟ้มงานพร้อมค้นหา","เอกสารพร้อมดาวน์โหลด","รายงานสรุปของเมนู"]};
+      const labelNote=active==="ภาพรวมทั้งหมด"?"แสดงภาพรวมทั้งหมดของเมนูนี้":`กำลังทำงานในแฟ้มย่อย: ${active}`;
+      return {...guide,title:active,labelNote};
+    }
+
+function submenuTileHint(m,label){const plan=submenuBlueprint(m,label);
+return frontQuery===label?"กำลังเปิดพื้นที่ทำงานนี้":plan.short}
+
+function submenuDetailHTML(m,rows){
+      const plan=submenuBlueprint(m,activeWorkLabel());
+      const related=filteredFrontRows(rows).slice(0,4);
+      const ownerCount=new Set(rows.map(r=>r.owner||r.teacher||r.author).filter(Boolean)).size;
+      return `<div class="submenu-workspace">
+<div class="submenu-summary">
+<div><strong>เป้าหมาย</strong><p class="muted">${plan.focus}</p></div>
+<div><strong>แฟ้มที่เปิดอยู่</strong><p class="muted">${plan.labelNote}</p></div>
+<div><strong>ภาพรวมข้อมูล</strong><p class="muted">${rows.length} รายการ / ${ownerCount} ครูที่เกี่ยวข้อง</p></div>
+</div>
+<div class="submenu-columns">
+<div class="submenu-column"><h4>เอกสาร/ข้อมูลที่ควรมี</h4><ul>${plan.required.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="submenu-column"><h4>ขั้นตอนใช้งาน</h4><ol>${plan.tasks.map(x=>`<li>${x}</li>`).join("")}</ol></div>
+<div class="submenu-column"><h4>ผลลัพธ์ที่ต้องได้</h4><ul>${plan.outputs.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+</div>
+<div class="related-strip">
+<strong>รายการที่เกี่ยวข้องในแฟ้มนี้</strong>
+${related.length?related.map(r=>`<div class="related-item"><span>${recordTitle(moduleCollection(m.key),r)}<br><small class="muted">${r.subcategory||r.category||r.status||r.type||teacherName(r.owner||r.teacher||r.author)||"-"}</small></span><button class="mini" onclick="viewRecord('${moduleCollection(m.key)}','${r.id}')">ดูรายละเอียด</button></div>`).join(""):`<div class="empty">ยังไม่มีข้อมูลตรงแฟ้มย่อยนี้ กดเพิ่มข้อมูลเพื่อเริ่มสร้างรายการจริง</div>`}
+</div>
+</div>`}
+
+function moduleOperationsHTML(m,collection){
+      const rows=collection?db[collection]||[]:[];
+
+      const moduleRows=collection==="documents"?rows.filter(r=>r.module===m.key):rows;
+
+      const count=moduleRows.length;
+
+      const active=activeWorkLabel();
+
+      const shown=filteredFrontRows(moduleRows).length;
+
+      return `<section class="operation-board">
+<div class="detail-panel">
+<div class="section-head">
+<div>
+<h3>ขั้นตอนการทำงานของเมนูนี้</h3>
+<p class="muted">ปุ่มด้านล่างทำงานจริง ใช้เพิ่มข้อมูล ตรวจสอบ เปิดเผยแพร่ ดาวน์โหลด และดูรายงานของเมนูนี้</p>
+</div>
+<span class="tag">${count} รายการ</span>
+</div>
+<div class="workflow">
+<button class="step" onclick="quickAddForModule('${m.key}')">
+<strong>1. รับเข้า</strong>
+<span class="muted">เพิ่มข้อมูลและแนบไฟล์จากอุปกรณ์</span>
+</button>
+<button class="step" onclick="openModuleSubmenu('${m.key}','ตรวจสอบความครบถ้วน')">
+<strong>2. ตรวจสอบ</strong>
+<span class="muted">เปิดโหมดตรวจสอบข้อมูลและไฟล์แนบ</span>
+</button>
+<button class="step" onclick="openModuleSubmenu('${m.key}','เผยแพร่/แชร์ภายใน')">
+<strong>3. เผยแพร่</strong>
+<span class="muted">ดูรายการพร้อมใช้สำหรับครูในกลุ่มสาระ</span>
+</button>
+<button class="step" onclick="viewModuleReport('${m.key}')">
+<strong>4. สรุปรายงาน</strong>
+<span class="muted">เปิดรายงานสรุปและส่งออกข้อมูล</span>
+</button>
+</div>
+<p class="size-note" style="margin-top:12px">รองรับไฟล์ PDF, Word, Excel, PowerPoint, รูปภาพ, ZIP และไฟล์ 50MB+ เมื่อเชื่อม Supabase Storage</p>
+</div>
+<div class="detail-panel">
+<h3>แฟ้มย่อยและงานที่เกี่ยวข้อง</h3>
+<div class="subfolder-grid">${moduleSubmenus(m).map(s=>`<button class="subfolder-tile ${frontQuery===s?"active":""}" onclick="openModuleSubmenu('${m.key}','${s}')">${s}<span>${submenuTileHint(m,s)}</span>
+</button>`).join("")}</div>
+</div>
+<div class="detail-panel active-work wide">
+<div class="section-head">
+<div>
+<p class="eyebrow">พื้นที่ทำงานปัจจุบัน</p>
+<h3>${active}</h3>
+<p class="muted">แสดง ${shown} รายการจาก ${count} รายการในเมนูนี้</p>
+</div>
+<span class="tag">${m.title}</span>
+</div>
+${submenuDetailHTML(m,moduleRows)}
+<div class="action-grid">
+<button class="primary" onclick="quickAddForModule('${m.key}')">เพิ่มข้อมูลในแฟ้มนี้</button>
+<button class="secondary" onclick="createNotificationForModule('${m.key}')">สร้างแจ้งเตือน</button>
+<button class="secondary" onclick="viewModuleReport('${m.key}')">ดูรายงานเมนู</button>
+<button class="ghost" onclick="exportCurrentFront()">Export ข้อมูล</button>
+<button class="ghost" onclick="openModuleSubmenu('${m.key}','ทั้งหมด')">ล้างและดูทั้งหมด</button>
+</div>
+</div>
+</section>`;
+
+    }
+
+function menuCoverItems(){return [{key:"all",title:"\u0e2b\u0e19\u0e49\u0e32\u0e23\u0e27\u0e21\u0e23\u0e30\u0e1a\u0e1a",icon:"ALL",color:"#1f68d6",subs:["Dashboard","\u0e02\u0e48\u0e32\u0e27","\u0e1b\u0e0f\u0e34\u0e17\u0e34\u0e19","\u0e40\u0e2d\u0e01\u0e2a\u0e32\u0e23\u0e25\u0e48\u0e32\u0e2a\u0e38\u0e14"]},...baseModules]}
+
+function menuCoverStyle(m){const img=db.menuCovers?.[m.key];
+return img?`background-image:linear-gradient(180deg,rgba(15,23,42,.06),rgba(15,23,42,.34)),url('${img}')`:`background:linear-gradient(135deg,${m.color},#0f8f73)`}
+
+function renderFrontMenus(){applyHeroBanner();
+const all={key:"all",title:"หน้ารวมระบบ",icon:"ALL",color:"#1f68d6",subs:["Dashboard","ข่าว","ปฏิทิน","เอกสารล่าสุด"]};
+$("frontMenus").innerHTML=menuCoverItems().map(m=>`<button class="menu-card ${currentModule===m.key?"active":""}" data-front-menu="${m.key}" type="button">
+<div class="menu-cover" style="${menuCoverStyle(m)}"><span>${db.menuCovers?.[m.key]?"":m.icon}</span></div>
+<div class="menu-body">
+<strong>${m.title}</strong>
+<br>
+<span class="muted">${moduleSubmenus(m).slice(0,4).join(" / ")}</span>
+</div>
+</button>`).join("")}
+
+function frontDocs(){const q=frontQuery.toLowerCase();
+return db.documents.filter(d=>(currentModule==="all"||d.module===currentModule)&&(currentTeacher==="all"||d.owner===currentTeacher)&&(!q||[d.title,d.file,d.type,d.status,d.tags,d.subject,teacherName(d.owner),moduleTitle(d.module)].join(" ").toLowerCase().includes(q)))}
+
+function renderFolders(){const items=db.folders.filter(f=>currentTeacher==="all"||f.owner===currentTeacher);
+$("folderCount").textContent=`${items.length} แฟ้ม`;
+$("folderList").innerHTML=items.length?items.map(f=>`<article class="folder-card">
+<strong>${f.title}</strong>
+<p class="muted">${f.desc}</p>
+<div class="meta">
+<span>${teacherName(f.owner)}</span>
+<span>${db.documents.filter(d=>d.folder===f.id).length} ไฟล์</span>
+<span>${f.created}</span>
+</div>
+</article>`).join(""):'<div class="empty">ยังไม่มีแฟ้ม</div>'}
+
+function renderDocs(){const docs=frontDocs();
+const mod=moduleByKey(currentModule);
+$("docTitle").textContent=mod?.title||"รายการผลงาน";
+$("docCount").textContent=`${docs.length} รายการ`;
+$("docList").innerHTML=docs.length?docs.map(d=>`<article class="doc-card">
+<strong>${d.title}</strong>
+<div class="meta">
+<span>${teacherName(d.owner)}</span>
+<span>${moduleTitle(d.module)}</span>
+<span>${d.type||fileType(d.file)}</span>
+<span>${d.file||"-"}</span>
+<span>${thaiDate(d.date)}</span>
+</div>
+<div class="meta">${String(d.tags||"").split(",").filter(Boolean).map(x=>`<span class="tag">${x.trim()}</span>`).join("")}</div>
+<div class="meta">
+<button class="secondary" onclick="downloadRecord('documents','${d.id}')">ดาวน์โหลด</button>${canWrite()?`<button class="danger" onclick="removeRecord('documents','${d.id}')">ลบ</button>`:""}</div>
+</article>`).join(""):'<div class="empty">ไม่พบเอกสาร</div>'}
+
+function renderFront(){const detail=currentModule!=="all";
+["frontHero","frontToolbar","frontMenus","frontSummary"].forEach(el=>$(el).classList.toggle("hidden",detail));
+$("frontWorkspace").classList.toggle("full-page",detail);
+renderTeacherOptions();
+renderFrontMenus();
+renderFrontWorkspace();
+if(!detail){renderFolders();
+renderDocs()}}
+
+function renderFrontWorkspace(){const box=$("frontWorkspace");
+if(currentModule==="all"){box.innerHTML=frontHomeHTML();
+return}
+const m=moduleByKey(currentModule);
+if(!m){box.innerHTML="";
+return}
+if(currentModule==="personnel"){box.innerHTML=frontDetailShell(m,frontPersonnelHTML(),personnelSideHTML());
+return}
+if(currentModule==="project_tracking"){box.innerHTML=frontDetailShell(m,frontProjectsHTML(),projectSideHTML());
+return}
+if(currentModule==="calendar"){box.innerHTML=frontDetailShell(m,frontCalendarHTML(),eventSideHTML());
+return}
+if(currentModule==="news"){box.innerHTML=frontDetailShell(m,frontNewsHTML(),simpleSideHTML(m));
+return}
+if(currentModule==="forum"){box.innerHTML=frontDetailShell(m,frontForumHTML(),simpleSideHTML(m));
+return}
+if(currentModule==="gallery"){box.innerHTML=frontDetailShell(m,frontGalleryHTML(),simpleSideHTML(m));
+return}
+if(currentModule==="certificates"){box.innerHTML=frontDetailShell(m,frontCertificateHTML(),certificateSideHTML());
+return}
+if(currentModule==="supervision"){box.innerHTML=frontDetailShell(m,frontSupervisionHTML(),supervisionSideHTML());
+return}box.innerHTML=frontDetailShell(m,frontDocumentsHTML(m),documentSideHTML(m))}
+
+function frontHome(){currentModule="all";
+frontQuery="";
+adminFilter="all";
+currentTeacher="all";
+$("frontSearch").value="";
+renderFront();
+window.scrollTo({top:0,behavior:"smooth"})}
+
+function frontDetailShell(m,main,side){return `<section class="front-detail">
+<div class="detail-hero">
+<div class="breadcrumb">
+<button onclick="frontHome()">หน้าหลัก</button>
+<span>/</span>
+<span>${m.title}</span>
+</div>
+<p class="eyebrow">${db.settings.school||"โรงเรียนสิชลคุณาธารวิทยา"} / ระบบงานภายใน</p>
+<h1>${m.title}</h1>
+<p>${moduleSubmenus(m).slice(0,10).join(" / ")}</p>
+<div class="front-actions">
+<button class="secondary" onclick="frontHome()">กลับหน้ารวมเมนู</button>${canWrite()?`<button class="primary" onclick="quickAddForModule('${m.key}')">เพิ่มข้อมูลในเมนูนี้</button>`:""}<button class="ghost" onclick="exportCurrentFront()">Export ข้อมูล</button>
+</div>
+</div>
+<div class="module-layout">
+<aside class="module-side">${side}</aside>
+<main class="module-main">${moduleOperationsHTML(m,m.collection)}${main}</main>
+</div>
+</section>`}
+
+function frontHomeHTML(){const next=db.events.slice().sort((a,b)=>a.date.localeCompare(b.date))[0];
+return `<div class="section-head">
+<div>
+<p class="eyebrow">หน้าแรกระบบองค์กร</p>
+<h2>ภาพรวมงานกลุ่มสาระ</h2>
+</div>
+<div class="actions">${canWrite()?`<button class="primary" onclick="openUpload()">อัปโหลดเอกสาร</button>
+<button class="secondary" onclick="openFolder()">เพิ่มแฟ้ม</button>`:""}</div>
+</div>
+<section class="kpis">
+<div class="kpi">
+<span class="muted">เอกสารทั้งหมด</span>
+<br>
+<strong>${db.documents.length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">ครูในระบบ</span>
+<br>
+<strong>${db.teachers.length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">โครงการดำเนินการ</span>
+<br>
+<strong>${db.projects.filter(p=>p.status==="ดำเนินการ").length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">งานถัดไป</span>
+<br>
+<strong>${next?thaiDate(next.date):"-"}</strong>
+</div>
+</section>
+<section class="front-grid">
+<div class="front-card">
+<h3>ข่าวล่าสุด</h3>${db.news.slice(0,4).map(n=>`<div class="notice">
+<strong>${n.title}</strong>
+<br>
+<span class="muted">${thaiDate(n.date)} / ${n.category}</span>
+</div>`).join("")}</div>
+<div class="front-card">
+<h3>ปฏิทินใกล้ถึง</h3>${db.events.slice(0,5).map(e=>`<p>
+<strong>${thaiDate(e.date)} ${e.time||""}</strong>
+<br>${e.title}<br>
+<span class="tag">${e.type}</span>
+</p>`).join("")}</div>
+<div class="front-card">
+<h3>ไฟล์ล่าสุด</h3>${db.documents.slice(0,5).map(d=>`<p>
+<strong>${d.title}</strong>
+<br>
+<span class="muted">${moduleTitle(d.module)} / ${d.file}</span>
+</p>`).join("")}</div>
+</section>`}
+
+function sideButton(text,count="",active=frontQuery===text){return `<button class="${active?"active":""}" onclick="openModuleSubmenu(currentModule,'${text}')">${text}${count!==""?` <span class="muted">(${count})</span>`:""}</button>`}
+
+function documentSideHTML(m){const docs=db.documents.filter(d=>d.module===m.key);
+return `<strong>เมนูย่อย</strong>${sideButton("ทั้งหมด",docs.length,frontQuery===""||frontQuery==="ทั้งหมด")}${moduleSubmenus(m).map(s=>sideButton(s,docs.filter(d=>d.subcategory===s||JSON.stringify(d).includes(s)).length)).join("")}<hr>
+<strong>ฟีเจอร์</strong>
+<div class="feature-list">
+<span>ค้นหาเอกสารย้อนหลัง</span>
+<span>กรองตามครู</span>
+<span>ดาวน์โหลดไฟล์</span>
+<span>Export Excel/PDF</span>
+<span>Upload ทุกประเภทไฟล์</span>
+<span>รองรับไฟล์ 50MB+</span>
+</div>`}
+
+function personnelSideHTML(){const m=moduleByKey("personnel");
+return `<strong>ข้อมูลบุคลากร</strong>${sideButton("ทั้งหมด","",frontQuery===""||frontQuery==="ทั้งหมด")}${moduleSubmenus(m).map(s=>sideButton(s)).join("")}`}
+
+function projectSideHTML(){return `<strong>สถานะโครงการ</strong>${["ทั้งหมด","ร่าง","ดำเนินการ","เสร็จสิ้น"].map(s=>sideButton(s,db.projects.filter(p=>s==="ทั้งหมด"||p.status===s).length)).join("")}<hr>
+<strong>ติดตาม</strong>
+<div class="feature-list">
+<span>งบประมาณ</span>
+<span>ความก้าวหน้า %</span>
+<span>ปฏิทินกิจกรรม</span>
+</div>`}
+
+function eventSideHTML(){return `<strong>ประเภทงาน</strong>${["ทั้งหมด","ประชุม","ส่งงาน","นิเทศ","กิจกรรมโรงเรียน","วันสำคัญ"].map(s=>sideButton(s,db.events.filter(e=>s==="ทั้งหมด"||e.type===s).length)).join("")}`}
+
+function simpleSideHTML(m){return `<strong>เมนูภายใน</strong>${sideButton("ทั้งหมด","",frontQuery===""||frontQuery==="ทั้งหมด")}${moduleSubmenus(m).map(s=>sideButton(s)).join("")}`}
+
+function certificateSideHTML(){const m=moduleByKey("certificates");
+return `<strong>เกียรติบัตร</strong>${sideButton("ทั้งหมด",db.certificates.length,frontQuery===""||frontQuery==="ทั้งหมด")}${moduleSubmenus(m).map(s=>sideButton(s,db.certificates.filter(c=>c.category===s||JSON.stringify(c).includes(s)).length)).join("")}<hr>
+<div class="feature-list">
+<span>รวมชั่วโมงอบรม</span>
+<span>แยกปีการศึกษา</span>
+<span>Export PDF</span>
+</div>`}
+
+function supervisionSideHTML(){const m=moduleByKey("supervision");
+return `<strong>นิเทศ</strong>${sideButton("ทั้งหมด","",frontQuery===""||frontQuery==="ทั้งหมด")}${moduleSubmenus(m).map(s=>sideButton(s)).join("")}`}
+
+function detailToolsHTML(){return `<div class="detail-tools">
+<input value="${frontQuery==="ทั้งหมด"?"":frontQuery}" placeholder="ค้นหาในหน้านี้" oninput="frontQuery=this.value;renderFront()">
+<select onchange="currentTeacher=this.value;renderFront()">
+<option value="all">ครูทุกท่าน</option>${db.teachers.map(t=>`<option value="${t.id}" ${currentTeacher===t.id?"selected":""}>${t.name}</option>`).join("")}</select>
+<select onchange="adminFilter=this.value;renderFront()">
+<option value="all">ทุกสถานะ/ประเภท</option>${["ร่าง","ดำเนินการ","เสร็จสิ้น","เผยแพร่","อบรม","วPA","ประชุม","ส่งงาน"].map(s=>`<option ${adminFilter===s?"selected":""}>${s}</option>`).join("")}</select>
+<button class="ghost" onclick="frontQuery='';adminFilter='all';currentTeacher='all';renderFront()">ล้างตัวกรอง</button>
+</div>`}
+
+function filteredFrontRows(rows){let out=rows;
+const q=(frontQuery==="ทั้งหมด"||isOperationalLabel(frontQuery)?"":frontQuery).toLowerCase();
+if(q)out=out.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+if(adminFilter!=="all")out=out.filter(r=>[r.status,r.category,r.type,r.subcategory].includes(adminFilter));
+if(currentTeacher!=="all")out=out.filter(r=>[r.owner,r.teacher,r.author].includes(currentTeacher));
+return out}
+
+function subnavHTML(m){return `<div class="subnav">${m.subs.map(s=>`<button onclick="openModuleSubmenu('${m.key}','${s}')">${s}</button>`).join("")}</div>`}
+
+function emptyActionHTML(moduleKey,title="ยังไม่มีข้อมูลในแฟ้มนี้"){return `<div class="empty-action">
+<div>
+<h3>${title}</h3>
+<p class="muted">กดเพิ่มข้อมูลเพื่อสร้างรายการใหม่ใน ${moduleByKey(moduleKey)?.title||"เมนูนี้"} ได้ทันที</p>
+</div>
+<div class="front-actions">${canWrite()?`<button class="primary" onclick="quickAddForModule('${moduleKey}')">เพิ่มรายการในแฟ้มนี้</button>`:""}<button class="secondary" onclick="viewModuleReport('${moduleKey}')">ดูรายงานเมนู</button>
+<button class="ghost" onclick="openModuleSubmenu('${moduleKey}','ทั้งหมด')">ดูทั้งหมด</button>
+</div>
+</div>`}
+
+function frontDocumentsHTML(m){const docs=filteredFrontRows(db.documents.filter(d=>d.module===m.key));
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>รายการใน ${m.title}</h2>
+<p class="muted">เลือกเมนูย่อยด้านซ้าย หรือค้นหาเพื่อดูเอกสารย้อนหลัง</p>
+</div>
+<div class="actions">${canWrite()?`<button class="primary" onclick="quickAddForModule('${m.key}')">เพิ่มเอกสาร</button>`:""}<button class="secondary" onclick="exportCSV('documents','${m.key}')">Export Excel</button>
+</div>
+</div>${docs.length?documentsTableHTML(docs):emptyActionHTML(m.key,"ยังไม่มีเอกสารตรงแฟ้ม/ตัวกรองนี้")}</section>`}
+
+function frontPersonnelHTML(){const rows=filteredFrontRows(db.teachers);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>รายชื่อครูทั้งหมด</h2>
+<p class="muted">ข้อมูลติดต่อ วิชาที่สอน ตารางสอน ภาระงาน วันลา อบรม และเอกสารประจำตัว</p>
+</div>${canAdmin()?`<button class="primary" onclick="quickAddForModule('personnel')">เพิ่มครู</button>`:""}</div>
+<section class="front-grid">${rows.map(t=>`<article class="front-card">
+<strong>${t.name}</strong>
+<span class="tag">${t.position||"ครู"}</span>
+<p>${t.subjects||"-"}</p>
+<p class="muted">${t.phone||"-"} / ${t.email||"-"}</p>
+<div class="meta">
+<span>ตาราง: ${t.schedule||"-"}</span>
+<span>ภาระงาน: ${t.extra||"-"}</span>
+<span>ลา ${t.leaveDays||0} วัน</span>
+<span>อบรม ${t.trainingHours||0} ชม.</span>
+</div>
+<div class="front-actions">
+<button class="secondary" onclick="viewRecord('teachers','${t.id}')">ดูข้อมูล</button>
+<button class="secondary" onclick="downloadRecord('teachers','${t.id}')">เอกสารประจำตัว</button>${canAdmin()?`<button class="mini" onclick="openRecordForm('teachers','${t.id}')">แก้ไข</button>`:""}</div>
+</article>`).join("")||emptyActionHTML("personnel","ไม่พบข้อมูลครูตามตัวกรองนี้")}</section>
+</section>`}
+
+function oldFrontProjectsHTML(){return `${detailToolsHTML()}<section class="detail-panel">${projectsHTML()}</section>`}
+
+function oldFrontCalendarHTML(){return `${detailToolsHTML()}<section class="detail-panel">${calendarHTML()}</section>`}
+
+function frontNewsHTML(){const rows=filteredFrontRows(db.news);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>ข่าวประชาสัมพันธ์</h2>
+<p class="muted">ข่าวสาร แจ้งกำหนดส่งงาน และประกาศต่าง ๆ</p>
+</div>${canWrite()?`<button class="primary" onclick="quickAddForModule('news')">เพิ่มข่าว</button>`:""}</div>
+<section class="front-grid">${rows.map(n=>`<article class="front-card">
+<span class="tag">${n.category}</span>
+<h3>${n.title}</h3>
+<p class="muted">${thaiDate(n.date)} ${n.pinned==="ใช่"?" / ปักหมุด":""}</p>
+<p>${n.body||""}</p>
+<button class="secondary" onclick="viewRecord('news','${n.id}')">อ่านรายละเอียด</button>
+</article>`).join("")||emptyActionHTML("news","ไม่พบข่าวตามแฟ้ม/ตัวกรองนี้")}</section>
+</section>`}
+
+function frontForumHTML(){const rows=filteredFrontRows(db.threads);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>กระดานสนทนา</h2>
+<p class="muted">ถาม-ตอบ แชร์สื่อการสอน และแลกเปลี่ยนไฟล์</p>
+</div>${canWrite()?`<button class="primary" onclick="quickAddForModule('forum')">ตั้งกระทู้</button>`:""}</div>
+<section class="front-grid">${rows.map(t=>`<article class="front-card">
+<span class="tag">${t.category}</span>
+<h3>${t.title}</h3>
+<p>${t.body||""}</p>
+<p class="muted">โดย ${teacherName(t.author)} / ตอบกลับ ${t.replies||0}</p>
+<button class="secondary" onclick="viewRecord('threads','${t.id}')">เปิดกระทู้</button>
+</article>`).join("")||emptyActionHTML("forum","ไม่พบกระทู้ตามแฟ้ม/ตัวกรองนี้")}</section>
+</section>`}
+
+function frontGalleryHTML(){const rows=filteredFrontRows(db.albums);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>ภาพกิจกรรม</h2>
+<p class="muted">แยกตามปีการศึกษา วันสำคัญ ทัศนศึกษา และกิจกรรมโครงการ</p>
+</div>${canWrite()?`<button class="primary" onclick="quickAddForModule('gallery')">เพิ่มอัลบั้ม</button>`:""}</div>
+<section class="front-grid">${rows.map(a=>`<article class="front-card">
+<div class="banner-thumb" style="${a.cover&&a.cover.startsWith('data:')?`background-image:url('${a.cover}')`:""}">${a.title}</div>
+<p class="muted">${a.academicYear} / ${a.category} / ${thaiDate(a.date)}</p>
+<p>${a.detail||""}</p>
+<div class="front-actions">
+<button class="secondary" onclick="viewRecord('albums','${a.id}')">ดูรายละเอียด</button>
+</div>
+</article>`).join("")||emptyActionHTML("gallery","ไม่พบอัลบั้มตามแฟ้ม/ตัวกรองนี้")}</section>
+</section>`}
+
+function frontCertificateHTML(){const rows=filteredFrontRows(db.certificates);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>เกียรติบัตรครู</h2>
+<p class="muted">ค้นหาเกียรติบัตร แยกปี ประเภท วPA และรวมชั่วโมงอบรม</p>
+</div>${canWrite()?`<button class="primary" onclick="quickAddForModule('certificates')">เพิ่มเกียรติบัตร</button>`:""}</div>
+<section class="kpis">
+<div class="kpi">
+<span class="muted">เกียรติบัตร</span>
+<br>
+<strong>${rows.length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">ชั่วโมงอบรมรวม</span>
+<br>
+<strong>${rows.reduce((s,c)=>s+Number(c.hours||0),0)}</strong>
+</div>
+</section>${rows.length?genericTable('certificates',rows):emptyActionHTML("certificates","ไม่พบเกียรติบัตรตามแฟ้ม/ตัวกรองนี้")}</section>`}
+
+function frontSupervisionHTML(){const rows=filteredFrontRows(db.supervisions);
+return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h2>นิเทศการสอน</h2>
+<p class="muted">ปฏิทินนิเทศ แผน แบบประเมิน รายงานผล ข้อเสนอแนะ และภาพกิจกรรม</p>
+</div>${canWrite()?`<button class="primary" onclick="quickAddForModule('supervision')">เพิ่มบันทึกนิเทศ</button>`:""}</div>${rows.length?genericTable('supervisions',rows):emptyActionHTML("supervision","ไม่พบรายการนิเทศตามแฟ้ม/ตัวกรองนี้")}</section>`}
+
+function openAdmin(){if(!canAdmin())return toast("เมนูหลังบ้านสำหรับผู้ดูแลระบบเท่านั้น");
+$("frontView").classList.add("hidden");
+$("adminView").classList.remove("hidden");
+$("sideUserName").textContent=session.name;
+$("sideUserRole").textContent=session.role.toUpperCase();
+renderAdmin()}
+
+function buildAdminNav(){let last="";
+$("adminNav").innerHTML=adminTabs.map(tab=>{const group=tab.group||"อื่น ๆ";
+const label=group!==last?`<div class="side-label">${group}</div>`:"";
+last=group;
+return label+`<button class="${adminTab===tab.key?"active":""}" data-admin-tab="${tab.key}">${tab.title}</button>`}).join("")}
+
+function renderAdmin(){buildAdminNav();
+const tab=adminTabs.find(t=>t.key===adminTab);
+$("adminTitle").textContent=tab?.title||"Dashboard";
+$("adminContent").innerHTML=adminHTML(adminTab);
+if(adminTab==="settings")bindSettingsLivePreview()}
+
+function adminHTML(tab){if(tab==="dashboard")return dashboardHTML();
+if(tab==="personnel")return personnelHTML();
+if(tab==="project_tracking")return projectsHTML();
+if(tab==="calendar")return calendarHTML();
+if(tab==="news")return collectionHTML("news",tab);
+if(tab==="forum")return collectionHTML("threads",tab);
+if(tab==="gallery")return collectionHTML("albums",tab);
+if(tab==="certificates")return collectionHTML("certificates",tab);
+if(tab==="supervision")return collectionHTML("supervisions",tab);
+if(tab==="users")return usersHTML();
+if(tab==="notifications")return collectionHTML("notifications",tab);
+if(tab==="logs")return logsHTML();
+if(tab==="backup")return backupHTML();
+if(tab==="settings")return settingsHTML();
+return documentsModuleHTML(tab)}
+
+function dashboardHTML(){const activeProjects=db.projects.filter(p=>p.status==="ดำเนินการ").length;
+const nextEvent=[...db.events].sort((a,b)=>a.date.localeCompare(b.date))[0];
+return `<section class="kpis">
+<div class="kpi">
+<span class="muted">เอกสารทั้งหมด</span>
+<br>
+<strong>${db.documents.length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">โครงการกำลังดำเนินการ</span>
+<br>
+<strong>${activeProjects}</strong>
+</div>
+<div class="kpi">
+<span class="muted">ประชุม/งานถัดไป</span>
+<br>
+<strong>${nextEvent?thaiDate(nextEvent.date):"-"}</strong>
+</div>
+<div class="kpi">
+<span class="muted">งบประมาณใช้แล้ว</span>
+<br>
+<strong>${money(db.projects.reduce((s,p)=>s+Number(p.used||0),0))}</strong>
+</div>
+</section>
+<section class="admin-grid">
+<div class="admin-card">
+<h3>ค้นหาเอกสารแบบรวดเร็ว</h3>
+<div class="row">
+<input placeholder="ค้นหาทุกระบบ" oninput="adminQuery=this.value;renderAdmin()">
+<button class="secondary" onclick="adminTab='central_docs';renderAdmin()">ค้นหา</button>
+</div>
+<br>${globalSearchHTML()}</div>
+<div class="admin-card">
+<h3>ข่าวล่าสุด</h3>${db.news.slice(0,4).map(n=>`<p>
+<strong>${n.title}</strong>
+<br>
+<span class="muted">${thaiDate(n.date)} / ${n.category}</span>
+</p>`).join("")}</div>
+<div class="admin-card">
+<h3>ปฏิทินงาน</h3>${db.events.slice(0,5).map(e=>`<p>
+<strong>${thaiDate(e.date)} ${e.time||""}</strong>
+<br>${e.title}<br>
+<span class="tag">${e.type}</span>
+</p>`).join("")}</div>
+<div class="admin-card">
+<h3>กราฟสรุปโครงการ</h3>${db.projects.map(p=>`<p>${p.name} <span class="muted">${p.progress||0}%</span>
+</p>
+<div class="progress">
+<div class="bar" style="width:${Math.min(100,Number(p.progress||0))}%">
+</div>
+</div>`).join("")}</div>
+<div class="admin-card wide">
+<h3>ไฟล์ที่อัปโหลดล่าสุด</h3>${tableHTML(["เอกสาร","หมวด","เจ้าของ","สถานะ","ไฟล์"],db.documents.slice(0,6).map(d=>[d.title,moduleTitle(d.module),teacherName(d.owner),d.status,d.file]))}</div>
+</section>`}
+
+function globalSearchHTML(){const q=adminQuery.toLowerCase();
+if(!q)return '<p class="muted">พิมพ์คำค้นด้านบนเพื่อค้นจากเอกสาร โครงการ ข่าว กระทู้ และครู</p>';
+const docs=db.documents.filter(d=>JSON.stringify(d).toLowerCase().includes(q)).slice(0,5);
+return docs.length?docs.map(d=>`<p>
+<strong>${d.title}</strong>
+<br>
+<span class="muted">${moduleTitle(d.module)} / ${d.file}</span>
+</p>`).join(""):'<p class="muted">ไม่พบข้อมูล</p>'}
+
+function moduleHeader(moduleKey,collection){const m=moduleByKey(moduleKey);
+return `<div class="section-head">
+<div>
+<h3>${m.title}</h3>
+<p class="muted">${m.subs.join(" / ")}</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="exportCSV('${collection}','${moduleKey}')">Export Excel</button>
+<button class="secondary" onclick="window.print()">Export PDF</button>${canWrite()?`<button class="primary" onclick="openRecordForm('${collection}',null,{module:'${moduleKey}'})">เพิ่มข้อมูล</button>`:""}</div>
+</div>`}
+
+function moduleTools(moduleKey){const m=moduleByKey(moduleKey);
+return `<div class="admin-tools">
+<input value="${adminQuery}" placeholder="ค้นหาใน ${m.title}" oninput="adminQuery=this.value;renderAdmin()">
+<select onchange="adminFilter=this.value;renderAdmin()">
+<option value="all">ทุกเมนูย่อย</option>${m.subs.map(s=>`<option ${adminFilter===s?"selected":""}>${s}</option>`).join("")}</select>
+<select onchange="currentTeacher=this.value;renderAdmin()">
+<option value="all">ครูทุกท่าน</option>${db.teachers.map(t=>`<option value="${t.id}" ${currentTeacher===t.id?"selected":""}>${t.name}</option>`).join("")}</select>
+<button class="ghost" onclick="adminQuery='';adminFilter='all';currentTeacher='all';renderAdmin()">ล้างตัวกรอง</button>
+</div>`}
+
+function documentsModuleHTML(moduleKey){const m=moduleByKey(moduleKey);
+const docs=filteredCollection("documents").filter(d=>d.module===moduleKey);
+return moduleHeader(moduleKey,"documents")+submenusHTML(m,docs,"subcategory")+moduleTools(moduleKey)+documentsTableHTML(docs)}
+
+function submenusHTML(m,records,field){return `<section class="subgrid">${m.subs.map(s=>`<div class="subcard">
+<strong>${s}</strong>
+<br>
+<span class="muted">${records.filter(r=>r[field]===s).length} รายการ</span>
+</div>`).join("")}</section>
+<br>`}
+
+function documentsTableHTML(docs){return tableWrap(`<table>
+<thead>
+<tr>
+<th>ชื่อเอกสาร</th>
+<th>เมนูย่อย</th>
+<th>เจ้าของ</th>
+<th>ชั้น/วิชา</th>
+<th>สถานะ</th>
+<th>ไฟล์</th>
+<th>จัดการ</th>
+</tr>
+</thead>
+<tbody>${docs.map(d=>`<tr>
+<td>
+<strong>${d.title}</strong>
+<br>
+<span class="muted">${d.detail||""}</span>
+</td>
+<td>${d.subcategory||"-"}</td>
+<td>${teacherName(d.owner)}</td>
+<td>${d.grade||"-"} / ${d.subject||"-"}</td>
+<td>
+<span class="tag">${d.status||"-"}</span>
+</td>
+<td>${d.file||"-"}</td>
+<td>${rowActions("documents",d.id)}</td>
+</tr>`).join("")||emptyRow(7)}</tbody>
+</table>`)}
+
+function personnelHTML(){const rows=filteredCollection("teachers");
+return `<div class="section-head">
+<div>
+<h3>ฐานข้อมูลบุคลากร</h3>
+<p class="muted">ข้อมูลส่วนตัว เบอร์โทร Email วิชา ตารางสอน ภาระงาน วันลา อบรม และเอกสารประจำตัว</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="exportCSV('teachers')">Export Excel</button>
+<button class="secondary" onclick="window.print()">Export PDF</button>${canAdmin()?`<button class="primary" onclick="openRecordForm('teachers')">เพิ่มครู</button>`:""}</div>
+</div>
+<div class="admin-tools">
+<input value="${adminQuery}" placeholder="ค้นหาครู เบอร์โทร วิชา" oninput="adminQuery=this.value;renderAdmin()">
+<button class="ghost" onclick="adminQuery='';renderAdmin()">ล้างค้นหา</button>
+</div>${tableWrap(`<table>
+<thead>
+<tr>
+<th>ครู</th>
+<th>ติดต่อ</th>
+<th>วิชา/ชั้น</th>
+<th>ตารางสอน</th>
+<th>ภาระงาน</th>
+<th>ลา</th>
+<th>อบรม</th>
+<th>เอกสาร</th>
+<th>จัดการ</th>
+</tr>
+</thead>
+<tbody>${rows.map(t=>`<tr>
+<td>
+<strong>${t.name}</strong>
+<br>
+<span class="muted">${t.position||"ครู"}</span>
+</td>
+<td>${t.phone||"-"}<br>${t.email||"-"}</td>
+<td>${t.subjects||"-"}</td>
+<td>${t.schedule||"-"}</td>
+<td>${t.extra||"-"}</td>
+<td>${t.leaveDays||0} วัน</td>
+<td>${t.trainingHours||0} ชม.</td>
+<td>
+<button class="secondary" onclick="downloadRecord('teachers','${t.id}')">ดาวน์โหลด</button>
+</td>
+<td>${rowActions("teachers",t.id)}</td>
+</tr>`).join("")||emptyRow(9)}</tbody>
+</table>`)}`}
+
+function projectsHTML(){const rows=filteredCollection("projects");
+return `<section class="kpis">
+<div class="kpi">
+<span class="muted">จำนวนโครงการ</span>
+<br>
+<strong>${db.projects.length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">ดำเนินการแล้ว</span>
+<br>
+<strong>${db.projects.filter(p=>p.status==="เสร็จสิ้น").length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">รอดำเนินการ</span>
+<br>
+<strong>${db.projects.filter(p=>p.status==="ร่าง").length}</strong>
+</div>
+<div class="kpi">
+<span class="muted">งบประมาณที่ใช้</span>
+<br>
+<strong>${money(db.projects.reduce((s,p)=>s+Number(p.used||0),0))}</strong>
+</div>
+</section>
+<div class="section-head">
+<div>
+<h3>ติดตามโครงการ</h3>
+<p class="muted">สถานะ ร่าง / ดำเนินการ / เสร็จสิ้น พร้อมงบประมาณและความก้าวหน้า</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="exportCSV('projects')">Export Excel</button>${canWrite()?`<button class="primary" onclick="openRecordForm('projects')">เพิ่มโครงการ</button>`:""}</div>
+</div>
+<div class="admin-tools">
+<input value="${adminQuery}" placeholder="ค้นหาโครงการ" oninput="adminQuery=this.value;renderAdmin()">
+<select onchange="adminFilter=this.value;renderAdmin()">
+<option value="all">ทุกสถานะ</option>${["ร่าง","ดำเนินการ","เสร็จสิ้น"].map(s=>`<option ${adminFilter===s?"selected":""}>${s}</option>`).join("")}</select>
+<button class="ghost" onclick="adminQuery='';adminFilter='all';renderAdmin()">ล้างตัวกรอง</button>
+</div>${tableWrap(`<table>
+<thead>
+<tr>
+<th>โครงการ</th>
+<th>ผู้รับผิดชอบ</th>
+<th>สถานะ</th>
+<th>งบประมาณ</th>
+<th>ใช้แล้ว</th>
+<th>ความก้าวหน้า</th>
+<th>ช่วงเวลา</th>
+<th>จัดการ</th>
+</tr>
+</thead>
+<tbody>${rows.map(p=>`<tr>
+<td>
+<strong>${p.name}</strong>
+<br>
+<span class="muted">${p.detail||""}</span>
+</td>
+<td>${teacherName(p.owner)}</td>
+<td>
+<span class="tag">${p.status}</span>
+</td>
+<td>${money(p.budget)}</td>
+<td>${money(p.used)}</td>
+<td>
+<div class="progress">
+<div class="bar" style="width:${Math.min(100,Number(p.progress||0))}%">
+</div>
+</div>${p.progress||0}%</td>
+<td>${thaiDate(p.startDate)} - ${thaiDate(p.endDate)}</td>
+<td>${rowActions("projects",p.id)}</td>
+</tr>`).join("")||emptyRow(8)}</tbody>
+</table>`)}`}
+
+function collectionHTML(collection,moduleKey){const tab=adminTabs.find(t=>t.key===moduleKey);
+const schemaKey=collection;
+const rows=filteredCollection(collection);
+const module=moduleByKey(moduleKey);
+const addText=collection==="notifications"?"สร้างแจ้งเตือน":collection==="news"?"เพิ่มข่าว":collection==="events"?"เพิ่มกิจกรรม":"เพิ่มข้อมูล";
+return `<div class="section-head">
+<div>
+<h3>${tab?.title||collection}</h3>
+<p class="muted">${module?.subs?.join(" / ")||"จัดการข้อมูลระบบ"}</p>
+</div>
+<div class="actions">
+<button class="secondary" onclick="exportCSV('${collection}')">Export Excel</button>
+<button class="secondary" onclick="window.print()">Export PDF</button>${canWrite()?`<button class="primary" onclick="openRecordForm('${schemaKey}')">${addText}</button>`:""}</div>
+</div>${module?submenusHTML(module,rows,"category"):""}<div class="admin-tools">
+<input value="${adminQuery}" placeholder="ค้นหา" oninput="adminQuery=this.value;renderAdmin()">
+<button class="ghost" onclick="adminQuery='';adminFilter='all';renderAdmin()">ล้างค้นหา</button>
+</div>${genericTable(collection,rows)}`}
+
+function calendarHTML(){const rows=filteredCollection("events");
+return collectionHTML("events","calendar")+`<br>
+<section class="admin-card">
+<h3>มุมมองปฏิทิน</h3>
+<div class="calendar">${rows.slice(0,14).map(e=>`<div class="day">
+<strong>${thaiDate(e.date)}</strong>
+<br>
+<span class="tag">${e.type}</span>
+<p>${e.title}</p>
+<span class="muted">${e.time||""}</span>
+</div>`).join("")}</div>
+</section>`}
+
+function usersHTML(){return `<div class="section-head">
+<div>
+<h3>ระบบผู้ใช้งานและสิทธิ์</h3>
+<p class="muted">Admin สิทธิ์ทั้งหมด, Teacher อัปโหลดและดาวน์โหลด, Viewer ดูข้อมูลอย่างเดียว</p>
+</div>
+<div class="actions">${canAdmin()?`<button class="primary" onclick="openRecordForm('users')">เพิ่มผู้ใช้</button>`:""}</div>
+</div>${genericTable("users",filteredCollection("users"))}`}
+
+function logsHTML(){return `<div class="section-head">
+<div>
+<h3>ประวัติการเข้าใช้</h3>
+<p class="muted">บันทึกผู้ใช้ เวลา อุปกรณ์ และการกระทำในระบบ</p>
+</div>
+<button class="secondary" onclick="exportCSV('logs')">Export Log</button>
+</div>${genericTable("logs",db.logs)}`}
+
+function backupHTML(){return `<section class="admin-grid">
+<div class="admin-card">
+<h3>Backup ข้อมูล</h3>
+<p class="muted">สำรองข้อมูลครู เอกสาร โครงการ ข่าว ปฏิทิน กระดานสนทนา ภาพกิจกรรม แจ้งเตือน และประวัติการใช้งาน</p>
+<button class="primary" onclick="backup()">สร้างไฟล์ Backup JSON</button>
+<button class="secondary" onclick="exportCSV('documents')" style="margin-left:8px">Export เอกสาร Excel</button>
+</div>
+<div class="admin-card">
+<h3>Restore ข้อมูล</h3>
+<label class="filebox">
+<span>นำเข้าไฟล์ Backup JSON</span>
+<input type="file" accept="application/json" onchange="restoreBackup(event)">
+</label>
+</div>
+<div class="danger-zone wide">
+<h3>รีเซ็ตข้อมูลทดลอง</h3>
+<p class="muted">ล้างข้อมูลที่บันทึกไว้ในเครื่องนี้ และกลับไปใช้ข้อมูลตั้งต้น</p>
+<button class="danger" onclick="resetData()">รีเซ็ตข้อมูล</button>
+</div>
+</section>`}
+
+function menuCoverAdminHTML(){const empty="\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e23\u0e39\u0e1b\u0e1b\u0e01";
+return `<div class="admin-card wide stack">
+<h3>\u0e23\u0e39\u0e1b\u0e1b\u0e01\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e40\u0e21\u0e19\u0e39\u0e2b\u0e19\u0e49\u0e32\u0e1a\u0e49\u0e32\u0e19</h3>
+<p class="muted">\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e39\u0e1b\u0e08\u0e32\u0e01\u0e2d\u0e38\u0e1b\u0e01\u0e23\u0e13\u0e4c\u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19 \u0e23\u0e39\u0e1b\u0e19\u0e35\u0e49\u0e08\u0e30\u0e41\u0e2a\u0e14\u0e07\u0e1a\u0e19\u0e01\u0e32\u0e23\u0e4c\u0e14\u0e40\u0e21\u0e19\u0e39 \u0e40\u0e0a\u0e48\u0e19 \u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e1a\u0e38\u0e04\u0e25\u0e32\u0e01\u0e23 / PLC / \u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23</p>
+<div class="banner-admin">${menuCoverItems().map(m=>`<div>
+<div class="banner-thumb menu-cover-admin" style="${db.menuCovers?.[m.key]?`background-image:linear-gradient(180deg,rgba(15,23,42,.08),rgba(15,23,42,.45)),url('${db.menuCovers[m.key]}')`:`background:linear-gradient(135deg,${m.color},#0f8f73)`}">${m.title}<br><span style="font-size:12px;font-weight:700">${db.menuCovers?.[m.key]?"\u0e15\u0e31\u0e49\u0e07\u0e23\u0e39\u0e1b\u0e41\u0e25\u0e49\u0e27":empty}</span></div>
+<label class="filebox" style="margin-top:8px">
+<span>\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e39\u0e1b\u0e1b\u0e01: ${m.title}</span>
+<input type="file" accept="image/*" onchange="addMenuCover('${m.key}',event)">
+</label>
+<div class="front-actions">
+<button class="danger" style="min-height:32px;padding:6px 10px;border-radius:10px" onclick="deleteMenuCover('${m.key}')">\u0e25\u0e1a\u0e23\u0e39\u0e1b\u0e1b\u0e01</button>
+</div>
+</div>`).join("")}</div>
+</div>`}
+
+function settingsHTML(){return `<div class="section-head">
+<div>
+<h3>ตั้งค่าหน้าบ้าน</h3>
+<p class="muted">แก้ชื่อโรงเรียน กลุ่มสาระ ข้อความแบนเนอร์ รูปแบนเนอร์หลายรูป และโหมด Supabase</p>
+</div>
+</div>
+<section class="admin-grid">
+<form id="settingsForm" class="admin-card stack" onsubmit="saveSettings(event)">
+<label>
+<span>ชื่อโรงเรียน</span>
+<input id="setSchool" value="${db.settings.school||""}">
+</label>
+<label>
+<span>ชื่อกลุ่มสาระ</span>
+<input id="setDept" value="${db.settings.department||""}">
+</label>
+<label>
+<span>หัวข้อแบนเนอร์หลัก</span>
+<input id="setBanner" value="${db.settings.bannerTitle??""}" placeholder="เว้นว่างได้ หากต้องการให้แบนเนอร์เป็นรูปอย่างเดียว">
+</label>
+<label>
+<span>ข้อความแบนเนอร์</span>
+<textarea id="setBannerText" placeholder="เว้นว่างได้">${db.settings.bannerText??""}</textarea>
+</label>
+<label>
+<span>โหมดข้อมูล</span>
+<input id="setSupabaseMode" value="supabase" readonly>
+</label>
+<div class="size-note">ระบบนี้บันทึกข้อมูลผ่าน Supabase เท่านั้น เมื่อกดบันทึกจะส่งขึ้นฐานข้อมูลกลางทันที</div>
+<label>
+<span>รูปแบบพื้นหลังหน้าล็อกอิน</span>
+<select id="setLoginBgType">
+<option value="gradient" ${(db.settings.loginBgType||"gradient")==="gradient"?"selected":""}>พื้นหลังเรียบแบบไล่สี</option>
+<option value="color" ${db.settings.loginBgType==="color"?"selected":""}>พื้นหลังสีเดียว</option>
+<option value="image" ${db.settings.loginBgType==="image"?"selected":""}>ใช้รูปจากอุปกรณ์</option>
+</select>
+</label>
+<label>
+<span>สีพื้นหลังหน้าล็อกอิน</span>
+<input id="setLoginBgColor" type="color" value="${db.settings.loginBgColor||"#eef4fb"}">
+</label>
+<label class="filebox">
+<span>เลือกรูปพื้นหลังหน้าล็อกอินจากอุปกรณ์</span>
+<input id="setLoginBgImage" type="file" accept="image/*">
+</label>
+<label>
+<span>ความจางของพื้นหลัง (<b id="loginBgOpacityValue">${db.settings.loginBgOpacity??95}</b>%)</span>
+<input id="setLoginBgOpacity" type="range" min="15" max="100" value="${db.settings.loginBgOpacity??95}">
+</label>
+<label>
+<span>ความเบลอพื้นหลัง (<b id="loginBgBlurValue">${db.settings.loginBgBlur??0}</b>px)</span>
+<input id="setLoginBgBlur" type="range" min="0" max="30" value="${db.settings.loginBgBlur??0}">
+</label>
+<label>
+<span>ม่านขาวบนพื้นหลัง (<b id="loginBgWashValue">${db.settings.loginBgWash??16}</b>%)</span>
+<input id="setLoginBgWash" type="range" min="0" max="80" value="${db.settings.loginBgWash??16}">
+</label>
+<label>
+<span>ความโปร่งของกล่องล็อกอิน (<b id="loginCardOpacityValue">${db.settings.loginCardOpacity??76}</b>%)</span>
+<input id="setLoginCardOpacity" type="range" min="45" max="100" value="${db.settings.loginCardOpacity??76}">
+</label>
+<div>
+<span class="muted" style="font-weight:800;font-size:13px">ตัวอย่างสดหน้าล็อกอิน</span>
+<div id="loginSettingsPreview" class="login-preview">
+<div class="preview-login-card">
+<div class="badge" style="width:52px;height:52px"><img src="${SCHOOL_LOGO_URL}" alt="โลโก้"></div>
+<div class="preview-line" style="width:68%"></div>
+<div class="preview-line" style="width:92%;background:rgba(15,143,115,.18)"></div>
+<div class="preview-line" style="width:78%;background:rgba(102,112,133,.18)"></div>
+</div>
+</div>
+</div>
+<label>
+<span>Popup ประกาศตอนเข้าเว็บ</span>
+<select id="setPopupEnabled">
+<option value="ไม่" ${(db.settings.popupEnabled||"ไม่")==="ไม่"?"selected":""}>ปิด</option>
+<option value="ใช่" ${db.settings.popupEnabled==="ใช่"?"selected":""}>เปิด</option>
+</select>
+</label>
+<label class="filebox">
+<span>เลือกรูป Popup จากอุปกรณ์</span>
+<input id="setPopupImage" type="file" accept="image/*">
+</label>
+<label>
+<span>ลิงก์เมื่อกดรูป Popup</span>
+<input id="setPopupLink" value="${db.settings.popupLink||""}" placeholder="https://... หรือเว้นว่างได้">
+</label>
+<label>
+<span>ความถี่การแสดง Popup</span>
+<select id="setPopupFrequency">
+<option value="ทุกครั้ง" ${(db.settings.popupFrequency||"ทุกครั้ง")==="ทุกครั้ง"?"selected":""}>แสดงทุกครั้งที่เข้าเว็บ</option>
+<option value="วันละครั้ง" ${db.settings.popupFrequency==="วันละครั้ง"?"selected":""}>แสดงวันละครั้งต่ออุปกรณ์</option>
+</select>
+</label>
+<button class="primary">บันทึกการตั้งค่า</button>
+</form>
+<div class="admin-card stack">
+<h3>รูปแบนเนอร์หน้าบ้าน</h3>
+<label class="filebox">
+<span>เพิ่มรูปแบนเนอร์จากอุปกรณ์ เลือกได้หลายรูป</span>
+<input type="file" accept="image/*" multiple onchange="addBannerImages(event)">
+</label>
+<div class="banner-admin">${(db.banners||[]).map(b=>`<div>
+<div class="banner-thumb clean" style="${b.image?`background-image:url('${b.image}')`:""}"></div>
+<p class="muted" style="margin:6px 0 0;font-size:12px">${b.storage==="supabase"?"Supabase Storage":"รูปเดิมในข้อมูลกลาง"} ${b.active==="ไม่"?" / ซ่อนอยู่":""}</p>
+<div class="front-actions">
+<button class="mini" onclick="toggleBanner('${b.id}')">${b.active==="ไม่"?"เปิดแสดง":"ซ่อน"}</button>
+<button class="danger" style="min-height:32px;
+padding:6px 10px;
+border-radius:10px" onclick="deleteBanner('${b.id}')">ลบ</button>
+</div>
+</div>`).join("")||'<p class="muted">ยังไม่มีรูปแบนเนอร์</p>'}</div>
+</div>
+<div class="admin-card stack">
+<h3>ตัวอย่าง Popup หน้าเว็บ</h3>
+<p class="muted">รูปนี้จะแสดงหลังผู้ใช้เข้าสู่ระบบ สามารถปิดได้ และถ้ามีลิงก์จะกดรูปเพื่อเปิดหน้าเป้าหมายได้</p>
+<div class="popup-preview">
+<div class="popup-preview-frame">${db.settings.popupImage?`<img id="popupSettingsPreviewImage" src="${db.settings.popupImage}" alt="ตัวอย่าง popup">`:`<span class="muted" id="popupSettingsPreviewEmpty">ยังไม่มีรูป Popup</span>`}</div>
+<button class="secondary" onclick="previewWelcomePopup()" type="button">ดูตัวอย่าง Popup</button>
+</div>
+</div>
+${menuCoverAdminHTML()}
+<div class="admin-card wide">
+<h3>Supabase Connection</h3>
+<p class="muted">ตั้งค่าไว้สำหรับเชื่อมต่อจริงผ่าน Publishable Key ส่วน Secret Key ต้องเก็บใน Supabase Edge Function เท่านั้น ห้ามฝังในหน้าเว็บ</p>
+<div class="table-wrap">
+<table>
+<tbody>
+<tr>
+<th>SUPABASE_URL</th>
+<td>${SUPABASE_URL}</td>
+</tr>
+<tr>
+<th>SUPABASE_PUBLISHABLE_KEY</th>
+<td>${SUPABASE_PUBLISHABLE_KEY}</td>
+</tr>
+<tr>
+<th>Edge Function</th>
+<td>supabase/functions/social-api/index.ts ใช้ @supabase/server และ withSupabase</td>
+</tr>
+<tr>
+<th>Cloud Sync</th>
+<td>${cloudReady?"เชื่อมแล้ว - ข้อมูลแก้ไขจะบันทึกขึ้น Supabase":"ยังไม่เชื่อม - ต้อง login ด้วย Supabase Auth ก่อน"}</td>
+</tr>
+</tbody>
+</table>
+</div>
+<br>
+<button class="secondary" onclick="testSupabaseConnection()">ทดสอบโหลด Supabase SDK</button>
+<button class="secondary" onclick="manualCloudPull()">ดึงข้อมูลจาก Supabase</button>
+<button class="primary" onclick="manualCloudPush()">บันทึกขึ้น Supabase ตอนนี้</button>
+</div>
+</section>`}
+
+function genericTable(collection,rows){const cols=columnsFor(collection);
+return tableWrap(`<table>
+<thead>
+<tr>${cols.map(c=>`<th>${c.label}</th>`).join("")}<th>จัดการ</th>
+</tr>
+</thead>
+<tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${displayCell(c.key,r[c.key],r)}</td>`).join("")}<td>${rowActions(collection,r.id)}</td>
+</tr>`).join("")||emptyRow(cols.length+1)}</tbody>
+</table>`)}
+
+function columnsFor(collection){return {
+      documents:[["title","ชื่อเอกสาร"],["module","หมวด"],["subcategory","เมนูย่อย"],["owner","เจ้าของ"],["status","สถานะ"],["file","ไฟล์"]],
+      certificates:[["title","เกียรติบัตร"],["teacher","ครู"],["category","ประเภท"],["hours","ชั่วโมง"],["issuedDate","วันที่"],["file","ไฟล์"]],
+      supervisions:[["title","หัวข้อ"],["teacher","ครู"],["supervisor","ผู้นิเทศ"],["date","วันที่"],["score","ผล"],["file","ไฟล์"]],
+      events:[["title","งาน"],["type","ประเภท"],["date","วันที่"],["time","เวลา"],["owner","ผู้รับผิดชอบ"]],
+      news:[["title","ข่าว"],["category","ประเภท"],["date","วันที่"],["pinned","ปักหมุด"]],
+      threads:[["title","หัวข้อ"],["category","ประเภท"],["author","ผู้ตั้ง"],["replies","ตอบกลับ"]],
+      albums:[["title","อัลบั้ม"],["academicYear","ปี"],["category","ประเภท"],["date","วันที่"],["cover","รูป"]],
+      users:[["username","Username"],["name","ชื่อ"],["email","Email"],["role","Role"],["active","สถานะ"]],
+      notifications:[["title","แจ้งเตือน"],["target","ส่งถึง"],["type","ประเภท"],["dueDate","ครบกำหนด"]],
+      logs:[["time","เวลา"],["user","ผู้ใช้"],["role","Role"],["device","อุปกรณ์"],["action","การกระทำ"],["detail","รายละเอียด"]]
+    }[collection].map(([key,label])=>({key,label}))}
+
+function displayCell(key,value,row){if(["owner","teacher","author"].includes(key))return teacherName(value);
+if(key==="module")return moduleTitle(value);
+if(key.toLowerCase().includes("date")||key==="time"&&String(value||"").includes("-"))return thaiDate(value);
+if(key==="status"||key==="role"||key==="category"||key==="type"||key==="active")return `<span class="tag">${value||"-"}</span>`;
+return value??"-"}
+
+function filteredCollection(collection){let rows=clone(db[collection]||[]);
+const q=adminQuery.toLowerCase();
+if(q)rows=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(q));
+if(adminFilter!=="all"){rows=rows.filter(r=>[r.status,r.category,r.subcategory,r.type].includes(adminFilter))}
+if(currentTeacher!=="all"){rows=rows.filter(r=>[r.owner,r.teacher,r.author].includes(currentTeacher))}return rows}
+
+function tableHTML(headers,rows){return tableWrap(`<table>
+<thead>
+<tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr>
+</thead>
+<tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")||emptyRow(headers.length)}</tbody>
+</table>`)}
+
+function tableWrap(html){return `<div class="table-wrap">${html}</div>`}
+
+function emptyRow(n){return `<tr>
+<td colspan="${n}" class="muted">ยังไม่มีข้อมูล</td>
+</tr>`}
+
+function rowActions(collection,idValue){if(collection==="logs")return "-";
+return `<button class="mini" onclick="viewRecord('${collection}','${idValue}')">ดู</button> ${canWrite()?`<button class="mini" onclick="openRecordForm('${collection}','${idValue}')">แก้ไข</button> <button class="danger" style="min-height:32px;
+padding:6px 10px;
+border-radius:10px" onclick="removeRecord('${collection}','${idValue}')">ลบ</button>`:""}`}
+
+function safeText(v){
+  const map = {
+    "&": "&#38;",
+    "<": "&#60;",
+    ">": "&#62;",
+    '"': "&#34;",
+    "'": "&#39;"
+  };
+  return String(v ?? "-").replace(/[&<>"']/g, ch => map[ch]);
+}
+
+function recordTitle(collection,r){return r.title||r.name||r.username||r.email||labelFor(collection)}
+
+function recordSubTitle(collection,r){
+      if(collection==="documents")return `${moduleTitle(r.module)} / ${r.subcategory||"-"} / ${teacherName(r.owner)}`;
+
+      if(collection==="teachers")return `${r.position||"ครู"} / ${r.subjects||"-"}`;
+
+      if(collection==="projects")return `${teacherName(r.owner)} / ${r.status||"-"} / ความก้าวหน้า ${r.progress||0}%`;
+
+      if(collection==="threads")return `${r.category||"-"} / โดย ${teacherName(r.author)} / ตอบกลับ ${r.replies||0}`;
+
+      if(collection==="certificates")return `${teacherName(r.teacher)} / ${r.category||"-"} / ${r.hours||0} ชั่วโมง`;
+
+      if(collection==="supervisions")return `${teacherName(r.teacher)} / ผู้นิเทศ ${r.supervisor||"-"}`;
+
+      if(collection==="events")return `${thaiDate(r.date)} ${r.time||""} / ${r.type||"-"}`;
+
+      if(collection==="news")return `${thaiDate(r.date)} / ${r.category||"-"}`;
+
+      if(collection==="albums")return `${r.academicYear||"-"} / ${r.category||"-"}`;
+
+      return labelFor(collection);
+
+    }
+
+function detailValueHTML(key,value,row){
+      if(key==="password")return "********";
+
+      if(["owner","teacher","author"].includes(key))return safeText(teacherName(value));
+
+      if(key==="module")return safeText(moduleTitle(value));
+
+      if(key.toLowerCase().includes("date"))return safeText(thaiDate(value));
+
+      if(key==="status"||key==="role"||key==="category"||key==="type"||key==="active"||key==="pinned")return `<span class="tag">${safeText(value||"-")}</span>`;
+
+      if(key==="budget"||key==="used")return safeText(money(value));
+
+      if(key==="progress")return `<div class="progress">
+<div class="bar" style="width:${Math.min(100,Number(value||0))}%">
+</div>
+</div>${safeText(value||0)}%`;
+
+      return safeText(value||"-");
+
+    }
+
+function recordDetailHTML(collection,r){
+      const schema=(schemas[collection]||columnsFor(collection).map(c=>[c.key,c.label,"text"])).filter(([key])=>key!=="password");
+
+      const wideKeys=["detail","body","subjects","schedule","extra","plan","suggestion","note"];
+
+      const fileKeys=["file","identityFile","photo","cover"].filter(k=>r[k]);
+
+      const fields=schema.filter(([key])=>!fileKeys.includes(key)).map(([key,label])=>`<div class="detail-row ${wideKeys.includes(key)?"wide":""}">
+<span>${safeText(label)}</span>
+<strong>${detailValueHTML(key,r[key],r)}</strong>
+</div>`).join("");
+
+      const files=fileKeys.length?`<div class="attachment-box">
+<div>
+<strong>ไฟล์แนบ / เอกสารประกอบ</strong>
+<br>
+<span class="muted">${fileKeys.map(k=>`${safeText(r[k])}${r[k+"Storage"]?` (${safeText(r[k+"Storage"])})`:""}`).join(" / ")}</span>
+</div>
+<div class="front-actions">${fileKeys.map(k=>`<button class="secondary" onclick="downloadAttachedFile('${collection}','${r.id}','${k}')">ดาวน์โหลด ${safeText(k)}</button>`).join("")}<button class="ghost" onclick="downloadRecord('${collection}','${r.id}')">Export JSON</button>
+</div>
+</div>`:`<div class="attachment-box">
+<div>
+<strong>ไฟล์แนบ / เอกสารประกอบ</strong>
+<br>
+<span class="muted">ยังไม่ได้แนบไฟล์</span>
+</div>${canWrite()?`<button class="secondary" onclick="openRecordForm('${collection}','${r.id}')">เพิ่มไฟล์แนบ</button>`:""}</div>`;
+
+      return `<section class="official-detail">
+<div class="formal-header">
+<p class="eyebrow">${db.settings.school||"โรงเรียนสิชลคุณาธารวิทยา"}</p>
+<h3>${safeText(recordTitle(collection,r))}</h3>
+<p class="muted">${safeText(recordSubTitle(collection,r))}</p>
+</div>
+<div class="detail-grid">${fields}</div>${files}<div class="record-actions">
+<button class="ghost" onclick="closeModal()">ปิด</button>
+<button class="secondary" onclick="downloadRecord('${collection}','${r.id}')">Export รายการ</button>${canWrite()?`<button class="primary" onclick="openRecordForm('${collection}','${r.id}')">แก้ไขข้อมูล</button>`:""}</div>
+</section>`;
+
+    }
+
+function viewRecord(collection,idValue){const r=(db[collection]||[]).find(x=>x.id===idValue);
+if(!r)return toast("ไม่พบข้อมูลรายการนี้");
+openModal("ทะเบียนรายละเอียด"+labelFor(collection),recordDetailHTML(collection,r))}
+
+function readFileAsDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsDataURL(file)})}
+
+function openRecordForm(collection,idValue=null,defaults={}){if(!canWrite())return toast("สิทธิ์ Viewer ดูได้อย่างเดียว");
+if(collection==="users"&&!canAdmin())return toast("เฉพาะ Admin เท่านั้น");
+const schema=schemas[collection];
+const current=idValue?(db[collection]||[]).find(x=>x.id===idValue):{...(collection==="users"?{role:"teacher",active:"active"}:{}),...defaults};
+const title=(idValue?"แก้ไข":"เพิ่ม")+" "+labelFor(collection);
+openModal(title,`<form id="recordForm" class="stack">
+<div class="form-grid">${schema.map(f=>fieldHTML(f,current)).join("")}</div>
+<p class="size-note">ไฟล์เล็กจะเก็บตัวอย่างในเครื่องได้ทันที ส่วนไฟล์ 50MB+ ให้ใช้ Supabase Storage ในระบบจริง</p>
+<button class="primary">บันทึกข้อมูล</button>
+</form>`);
+$("recordForm").onsubmit=async e=>{e.preventDefault();
+const item=current?{...current}:{id:id(collection.slice(0,3))};
+for(const f of schema){const [key,,type]=f;
+const el=$("field_"+key);
+if(!el)continue;
+if(type==="file"){const file=el.files?.[0];
+if(file){item[key]=file.name;
+item[key+"Size"]=file.size;
+item[key+"Type"]=file.type||fileType(file.name);
+if(file.size<=2200000){item[key+"Data"]=await readFileAsDataURL(file);
+item[key+"Storage"]="local-demo"} else{item[key+"Data"]="";
+item[key+"Storage"]="supabase-storage-ready"}} else item[key]=item[key]||""} else item[key]=el.value}
+if(!item.id)item.id=id(collection.slice(0,3));
+if(collection==="documents"){item.type=fileType(item.file);
+item.date=item.date||today()}
+if(collection==="users"&&!idValue){item.username=normalizeLoginName(item.username);
+if(!item.username){toast("Username ต้องเป็นภาษาอังกฤษ/ตัวเลข เช่น kru.somchai");
+return}
+const localDuplicate=(db.users||[]).find(u=>normalizeLoginName(u.username)===item.username);
+if(localDuplicate){toast("Username นี้มีอยู่ในระบบแล้ว");
+return}
+item.email=item.email||`${item.username}@social.stv.internal`}
+if(collection==="users"&&!idValue&&item.role!=="viewer"){const created=await createSupabaseTeacherAccount(item);
+if(created.ok){item.supabaseProfileId=created.profile?.id||created.profile?.id||"";
+if(created.profile?.id)item.id=created.profile.id;
+item.email=created.profile?.email||item.email||`${item.username}@social.stv.internal`;
+if(created.profile?.username)item.username=created.profile.username;
+if(created.profile?.full_name)item.name=created.profile.full_name;
+toast(created.existing?"เชื่อมบัญชี Supabase เดิมให้ครูแล้ว":"สร้างบัญชี Supabase ให้ครูแล้ว")}else{item.supabaseStatus="pending";
+item.supabaseError=created.error;
+toast("ยังไม่บันทึก: ต้องสร้างบัญชี Supabase ให้สำเร็จก่อน ครูจึงเข้าได้ทุกอุปกรณ์ ("+created.error+")");
+return}}
+if(idValue){const i=db[collection].findIndex(x=>x.id===idValue);
+db[collection][i]=item;
+log("update",`${labelFor(collection)}: ${item.title||item.name||item.username}`)} else{db[collection].unshift(item);
+log("create",`${labelFor(collection)}: ${item.title||item.name||item.username}`)}save();
+closeModal();
+renderFront();
+renderAdmin();
+toast("บันทึกข้อมูลแล้ว")}}
+
+function fieldHTML(f,current){const [key,label,type]=f;
+const val=current?.[key]??"";
+if(type==="textarea")return `<label>
+<span>${label}</span>
+<textarea id="field_${key}" rows="3">${val}</textarea>
+</label>`;
+if(type==="teacher")return `<label>
+<span>${label}</span>
+<select id="field_${key}">${db.teachers.map(t=>`<option value="${t.id}" ${val===t.id?"selected":""}>${t.name}</option>`).join("")}</select>
+</label>`;
+if(type==="module")return `<label>
+<span>${label}</span>
+<select id="field_${key}" onchange="refreshSubcategoryOptions()">${baseModules.map(m=>`<option value="${m.key}" ${val===m.key?"selected":""}>${m.title}</option>`).join("")}</select>
+</label>`;
+if(type==="subcategory")return `<label>
+<span>${label}</span>
+<select id="field_${key}">${subcategoryOptions(current?.module||adminTab,val)}</select>
+</label>`;
+if(type.startsWith("select:"))return `<label>
+<span>${label}</span>
+<select id="field_${key}">${type.slice(7).split("|").map(o=>`<option ${val===o?"selected":""}>${o}</option>`).join("")}</select>
+</label>`;
+if(type==="file")return `<label class="filebox">
+<span>${label}${val?` (${val})`:""}</span>
+<input id="field_${key}" type="file">
+</label>`;
+return `<label>
+<span>${label}</span>
+<input id="field_${key}" type="${type}" value="${String(val).replaceAll('"',"&quot;")}">
+</label>`}
+
+function subcategoryOptions(moduleKey,val){const m=moduleByKey(moduleKey)||moduleByKey(adminTab)||baseModules[0];
+return m.subs.map(s=>`<option ${val===s?"selected":""}>${s}</option>`).join("")}
+
+function refreshSubcategoryOptions(){const mod=$("field_module")?.value;
+const sub=$("field_subcategory");
+if(sub)sub.innerHTML=subcategoryOptions(mod,sub.value)}
+
+function labelFor(collection){return {teachers:"ข้อมูลครู",documents:"เอกสาร",projects:"โครงการ",certificates:"เกียรติบัตร",supervisions:"นิเทศการสอน",events:"ปฏิทิน",news:"ข่าว",threads:"กระทู้",albums:"ภาพกิจกรรม",users:"ผู้ใช้",notifications:"แจ้งเตือน"}[collection]||collection}
+
+async function deactivateSupabaseProfile(idValue){if(!cloudReady||!cloudUser||!cloudAccessToken)return {ok:false,error:"ยังไม่เชื่อม Supabase"};
+try{const data=await supabaseRest("/rest/v1/rpc/deactivate_user_account",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p_profile_id:idValue})});
+return {ok:true,data}}catch(err){return {ok:false,error:errorText(err)}}}
+
+async function removeRecord(collection,idValue){if(!canWrite())return;
+if(!confirm("ยืนยันลบข้อมูลนี้?"))return;
+if(collection==="users"&&String(idValue)===String(session?.id)){toast("ไม่สามารถลบบัญชีที่กำลังใช้งานอยู่");
+return}
+if((collection==="users"||collection==="teachers")&&cloudReady){const result=await deactivateSupabaseProfile(idValue);
+if(!result.ok&&collection==="users"){toast("ลบบัญชี Supabase ไม่สำเร็จ: "+result.error);
+return}}
+db.deletedRecords=db.deletedRecords||{};
+db.deletedRecords[collection]=[...(db.deletedRecords[collection]||[]),idValue].filter((v,i,a)=>a.indexOf(v)===i);
+db[collection]=db[collection].filter(x=>x.id!==idValue);
+log("delete",`${labelFor(collection)} ${idValue}`);
+const ok=await saveAndSync("ลบข้อมูลและบันทึกขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin();
+toast("ลบข้อมูลแล้ว")}
+
+function downloadAttachedFile(collection,idValue,key){const r=(db[collection]||[]).find(x=>x.id===idValue);
+if(!r)return toast("ไม่พบไฟล์แนบ");
+if(r[key+"Data"]){const a=document.createElement("a");
+a.href=r[key+"Data"];
+a.download=r[key]||`${collection}-${idValue}`;
+a.click();
+toast("ดาวน์โหลดไฟล์แนบแล้ว");
+return}toast(r[key+"Storage"]==="supabase-storage-ready"?"ไฟล์นี้ถูกทำเครื่องหมายสำหรับ Supabase Storage 50MB+":"รายการนี้มีชื่อไฟล์ แต่ยังไม่มีข้อมูลไฟล์ในเครื่อง")}
+
+function downloadRecord(collection,idValue){const r=(db[collection]||[]).find(x=>x.id===idValue);
+const blob=new Blob([JSON.stringify(r,null,2)],{type:"application/json"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download=`${collection}-${idValue}.json`;
+a.click();
+URL.revokeObjectURL(a.href);
+log("download",`${collection} ${idValue}`);
+save();
+toast("ดาวน์โหลดข้อมูลแล้ว")}
+
+function fileType(name=""){return (String(name).split(".").pop()||"FILE").toUpperCase()}
+
+function openUpload(){openRecordForm("documents",null,{module:currentModule==="all"?"central_docs":currentModule,owner:db.teachers[0]?.id,status:"เผยแพร่",date:today()})}
+
+function openFolder(){if(!canWrite())return toast("สิทธิ์ Viewer ดูได้อย่างเดียว");
+openModal("เพิ่มแฟ้มครู",`<form id="folderForm" class="stack">
+<label>
+<span>ชื่อแฟ้ม</span>
+<input id="folderTitle" required>
+</label>
+<label>
+<span>เจ้าของ</span>
+<select id="folderOwner">${db.teachers.map(t=>`<option value="${t.id}">${t.name}</option>`).join("")}</select>
+</label>
+<label>
+<span>รายละเอียด</span>
+<textarea id="folderDesc">
+</textarea>
+</label>
+<button class="primary">สร้างแฟ้ม</button>
+</form>`);
+$("folderForm").onsubmit=e=>{e.preventDefault();
+db.folders.unshift({id:id("fol"),owner:$("folderOwner").value,title:$("folderTitle").value,desc:$("folderDesc").value,created:new Date().toLocaleDateString("th-TH")});
+log("create","แฟ้มครู");
+save();
+closeModal();
+renderFront();
+toast("สร้างแฟ้มแล้ว")}}
+
+function openProfile(){const user=db.users.find(u=>u.id===session.id)||session;
+openModal("โปรไฟล์ของฉัน",`<form id="profileForm" class="stack">
+<label class="filebox">
+<span>เลือกรูปโปรไฟล์จากอุปกรณ์</span>
+<input id="profilePhoto" type="file" accept="image/*">
+</label>
+<label>
+<span>ชื่อ</span>
+<input id="profileName" value="${safeText(user.name)}">
+</label>
+<label>
+<span>Email</span>
+<input id="profileEmail" type="email" value="${safeText(user.email)}">
+</label>
+<button class="primary">บันทึกโปรไฟล์</button>
+</form>`);
+$("profileForm").onsubmit=e=>{e.preventDefault();
+const commit=photo=>{user.name=$("profileName").value;
+user.email=$("profileEmail").value;
+if(photo)user.photo=photo;
+session.name=user.name;
+session.email=user.email;
+log("profile","แก้ไขโปรไฟล์");
+save();
+closeModal();
+renderFront();
+renderAdmin();
+toast("บันทึกโปรไฟล์แล้ว")};
+const file=$("profilePhoto").files?.[0];
+if(file){const reader=new FileReader();
+reader.onload=()=>commit(reader.result);
+reader.readAsDataURL(file)} else commit("")}}
+
+function openModal(title,body){$("modalTitle").textContent=title;
+$("modalBody").innerHTML=body;
+$("modal").classList.remove("hidden")}
+
+function closeModal(){$("modal").classList.add("hidden")}
+
+function exportCSV(collection,moduleKey=null){const rows=(db[collection]||[]).filter(r=>!moduleKey||r.module===moduleKey);
+if(!rows.length)return toast("ยังไม่มีข้อมูลให้ Export");
+const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+const csv=[keys,...rows.map(r=>keys.map(k=>r[k]??""))].map(r=>r.map(x=>`"${String(x).replaceAll('"','""')}"`).join(",")).join("\n");
+const blob=new Blob(["\ufeff"+csv],{type:"text/csv"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download=`social-stv-${collection}${moduleKey?'-'+moduleKey:''}.csv`;
+a.click();
+URL.revokeObjectURL(a.href);
+toast("Export Excel แล้ว")}
+
+function backup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="social-stv-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
+log("backup","สร้างไฟล์สำรองข้อมูล");
+save();
+toast("สร้าง Backup แล้ว")}
+
+function restoreBackup(e){const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{try{db=JSON.parse(reader.result);
+save();
+renderFront();
+renderAdmin();
+toast("Restore ข้อมูลแล้ว")}catch{toast("ไฟล์ Backup ไม่ถูกต้อง")}};
+reader.readAsText(file)}
+
+function resetData(){if(!confirm("รีเซ็ตข้อมูลทั้งหมดในเครื่องนี้?"))return;
+db=seed();
+save();
+renderFront();
+renderAdmin();
+toast("รีเซ็ตข้อมูลแล้ว")}
+
+async function saveSettings(e){e.preventDefault();
+db.settings.school=$("setSchool").value;
+db.settings.department=$("setDept").value;
+db.settings.bannerTitle=$("setBanner").value;
+db.settings.bannerText=$("setBannerText").value;
+db.settings.supabaseMode="supabase";
+db.settings.loginBgType=$("setLoginBgType").value;
+db.settings.loginBgColor=$("setLoginBgColor").value;
+db.settings.loginBgOpacity=Number($("setLoginBgOpacity").value);
+db.settings.loginBgBlur=Number($("setLoginBgBlur").value);
+db.settings.loginBgWash=Number($("setLoginBgWash").value);
+db.settings.loginCardOpacity=Number($("setLoginCardOpacity").value);
+db.settings.popupEnabled=$("setPopupEnabled")?.value||"ไม่";
+db.settings.popupLink=$("setPopupLink")?.value.trim()||"";
+db.settings.popupFrequency=$("setPopupFrequency")?.value||"ทุกครั้ง";
+const bgFile=$("setLoginBgImage")?.files?.[0];
+if(bgFile){try{toast("กำลังย่อและอัปโหลดพื้นหลัง...");
+const compact=await compressImageFile(bgFile,{maxWidth:1800,maxHeight:1200,quality:.82,prefix:"login-background"});
+db.settings.loginBgImage=await uploadDesignAsset("banners",compact,"login-background");
+db.settings.loginBgType="image"}catch(err){toast("อัปโหลดพื้นหลังล็อกอินไม่สำเร็จ: "+err.message);
+return}}
+const popupFile=$("setPopupImage")?.files?.[0];
+if(popupFile){try{toast("กำลังย่อและอัปโหลดรูป Popup...");
+const compact=await compressImageFile(popupFile,{maxWidth:1200,maxHeight:1600,quality:.86,prefix:"welcome-popup"});
+db.settings.popupImage=await uploadDesignAsset("banners",compact,"welcome-popup");
+db.settings.popupEnabled="ใช่"}catch(err){toast("อัปโหลดรูป Popup ไม่สำเร็จ: "+err.message);
+return}}
+try{await migrateDesignAssetsToStorage()}catch(err){toast("ย้ายรูปเดิมขึ้น Supabase Storage ไม่สำเร็จ: "+err.message);
+return}
+log("settings","บันทึกตั้งค่าหน้าบ้าน");
+const ok=await saveAndSync("บันทึกการตั้งค่าขึ้น Supabase แล้ว");
+if(!ok)return;
+applyLoginBackground();
+renderFront();
+renderAdmin();
+}
+
+async function addBannerImages(e){const files=[...e.target.files];
+if(!files.length)return;
+db.banners=db.banners||[];
+let added=0;
+for(const file of files){
+try{toast("กำลังย่อและอัปโหลดแบนเนอร์...");
+const compact=await compressImageFile(file,{maxWidth:1800,maxHeight:900,quality:.84,prefix:"front-banner"});
+const image=await uploadDesignAsset("banners",compact,"front-banner");
+db.banners.push({id:id("ban"),title:"แบนเนอร์หน้าบ้าน",fileName:file.name,image,active:"ใช่",storage:"supabase"});
+added++}catch(err){toast("อัปโหลดแบนเนอร์ไม่สำเร็จ: "+err.message);
+return}}
+if(added){log("banner","เพิ่มรูปแบนเนอร์ "+added+" รูป");
+const ok=await saveAndSync("เพิ่มแบนเนอร์และบันทึกขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin()}}
+
+async function deleteBanner(bid){db.banners=(db.banners||[]).filter(b=>b.id!==bid);
+const ok=await saveAndSync("ลบแบนเนอร์และบันทึกขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin()}
+
+async function toggleBanner(bid){const b=(db.banners||[]).find(x=>x.id===bid);
+if(b)b.active=b.active==="ไม่"?"ใช่":"ไม่";
+const ok=await saveAndSync("อัปเดตสถานะแบนเนอร์ขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin()}
+
+async function addMenuCover(moduleKey,e){const file=e.target.files?.[0];
+if(!file)return;
+db.menuCovers=db.menuCovers||{};
+try{toast("กำลังย่อและอัปโหลดรูปปกเมนู...");
+const compact=await compressImageFile(file,{maxWidth:1000,maxHeight:760,quality:.84,prefix:`menu-${moduleKey}`});
+db.menuCovers[moduleKey]=await uploadDesignAsset("menu-covers",compact,`menu-${moduleKey}`)}catch(err){toast("อัปโหลดรูปปกเมนูไม่สำเร็จ: "+err.message);
+return}
+const title=menuCoverItems().find(m=>m.key===moduleKey)?.title||moduleKey;
+log("menu-cover","\u0e2d\u0e31\u0e1b\u0e40\u0e14\u0e15\u0e23\u0e39\u0e1b\u0e1b\u0e01\u0e40\u0e21\u0e19\u0e39 "+title);
+const ok=await saveAndSync("อัปเดตรูปปกเมนูขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin()}
+
+async function deleteMenuCover(moduleKey){db.menuCovers=db.menuCovers||{};
+delete db.menuCovers[moduleKey];
+const ok=await saveAndSync("ลบรูปปกเมนูและบันทึกขึ้น Supabase แล้ว");
+if(!ok)return;
+renderFront();
+renderAdmin()}
+
+async function testSupabaseConnection(){try{await getSupabaseClient();
+toast("โหลด Supabase SDK สำเร็จ พร้อมเชื่อมต่อเมื่อใส่ Auth/ตารางจริง")}catch(err){toast("โหลด Supabase SDK ไม่สำเร็จ: "+err.message)}}
+
+async function manualCloudPull(){return manualRefreshData()}
+
+async function manualCloudPush(){if(!cloudReady)return toast("ยังไม่เชื่อม Supabase กรุณา logout แล้ว login ใหม่ด้วยบัญชี Supabase");
+await cloudSave(true)}
+
+async function findExistingSupabaseProfile(username){const u=normalizeLoginName(username);
+const email=usernameToSupabaseEmail(u);
+const select="id,username,login_name,full_name,email,role,is_active";
+const queries=[
+`/rest/v1/profiles?username=eq.${encodeURIComponent(u)}&select=${select}&limit=1`,
+`/rest/v1/profiles?login_name=eq.${encodeURIComponent(u)}&select=${select}&limit=1`,
+`/rest/v1/profiles?email=eq.${encodeURIComponent(email)}&select=${select}&limit=1`
+];
+for(const q of queries){try{const rows=await supabaseRest(q,{method:"GET"});
+if(Array.isArray(rows)&&rows[0])return rows[0]}catch(err){console.warn("profile lookup skipped",err)}}
+return null}
+
+async function createSupabaseTeacherAccount(item){if(!cloudReady||!cloudUser)return {ok:false,error:"ยังไม่ได้เชื่อม Supabase Auth"};
+if(!item.username||!item.password||!item.name)return {ok:false,error:"กรุณากรอก username, password และชื่อผู้ใช้"};
+if(!cloudAccessToken)return {ok:false,error:"ไม่พบ session token"};
+item.username=normalizeLoginName(item.username);
+if(!item.username)return {ok:false,error:"Username ต้องเป็นภาษาอังกฤษ/ตัวเลข เช่น kru.somchai"};
+try{const rpcData=await supabaseRest("/rest/v1/rpc/create_teacher_account",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({p_username:item.username,p_password:item.password,p_full_name:item.name,p_position:item.note||"",p_phone:""})});
+return {ok:true,profile:rpcData?.profile||rpcData}}catch(rpcErr){try{const res=await fetch(`${SUPABASE_URL}/functions/v1/social-api/teachers`,{method:"POST",headers:{"content-type":"application/json","authorization":`Bearer ${cloudAccessToken}`,"apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({username:item.username,password:item.password,full_name:item.name,position:item.note||"",phone:"",department:db.settings.department})});
+const body=await res.json().catch(()=>({}));
+if(res.ok)return {ok:true,profile:body.profile};
+const combined=errorText(rpcErr)+" / Edge Function: "+(body.error||body.message||res.statusText);
+if(combined.toLowerCase().includes("username already exists")){const existing=await findExistingSupabaseProfile(item.username);
+if(existing)return {ok:true,profile:existing,existing:true}}
+return {ok:false,error:combined}}catch(edgeErr){const combined=errorText(rpcErr)+" / Edge Function: "+errorText(edgeErr);
+if(combined.toLowerCase().includes("username already exists")){const existing=await findExistingSupabaseProfile(item.username);
+if(existing)return {ok:true,profile:existing,existing:true}}
+return {ok:false,error:combined}}}}
+
+function frontProjectRows(){
+      const rows=filteredFrontRows(db.projects);
+
+      const total=rows.length;
+
+      const done=rows.filter(p=>p.status==="เสร็จสิ้น").length;
+
+      const active=rows.filter(p=>p.status==="ดำเนินการ").length;
+
+      const used=rows.reduce((s,p)=>s+Number(p.used||0),0);
+
+      return `<section class="kpis">
+<div class="kpi">
+<span class="muted">จำนวนโครงการ</span>
+<br>
+<strong>${total}</strong>
+</div>
+<div class="kpi">
+<span class="muted">กำลังดำเนินการ</span>
+<br>
+<strong>${active}</strong>
+</div>
+<div class="kpi">
+<span class="muted">เสร็จสิ้น</span>
+<br>
+<strong>${done}</strong>
+</div>
+<div class="kpi">
+<span class="muted">งบประมาณที่ใช้</span>
+<br>
+<strong>${money(used)}</strong>
+</div>
+</section>${rows.length?tableWrap(`<table>
+<thead>
+<tr>
+<th>โครงการ</th>
+<th>ผู้รับผิดชอบ</th>
+<th>สถานะ</th>
+<th>งบประมาณ</th>
+<th>ใช้แล้ว</th>
+<th>ความก้าวหน้า</th>
+<th>ช่วงเวลา</th>
+<th>ไฟล์</th>
+<th>จัดการ</th>
+</tr>
+</thead>
+<tbody>${rows.map(p=>`<tr>
+<td>
+<strong>${p.name}</strong>
+<br>
+<span class="muted">${p.detail||""}</span>
+</td>
+<td>${teacherName(p.owner)}</td>
+<td>
+<span class="tag">${p.status}</span>
+</td>
+<td>${money(p.budget)}</td>
+<td>${money(p.used)}</td>
+<td>
+<div class="progress">
+<div class="bar" style="width:${Math.min(100,Number(p.progress||0))}%">
+</div>
+</div>${p.progress||0}%</td>
+<td>${thaiDate(p.startDate)} - ${thaiDate(p.endDate)}</td>
+<td>${p.file||"-"}</td>
+<td>${rowActions("projects",p.id)}</td>
+</tr>`).join("")}</tbody>
+</table>`):emptyActionHTML("project_tracking","ไม่พบโครงการตามแฟ้ม/ตัวกรองนี้")}`;
+
+    }
+
+function frontProjectsHTML(){
+      return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h3>ติดตามโครงการแบบเต็มระบบ</h3>
+<p class="muted">ดูสถานะ ร่าง / ดำเนินการ / เสร็จสิ้น งบประมาณ ความก้าวหน้า และไฟล์สรุปโครงการ</p>
+</div>
+<div class="actions">${canWrite()?`<button class="primary" onclick="openRecordForm('projects')">เพิ่มโครงการ</button>`:""}<button class="secondary" onclick="exportCSV('projects')">Export Excel</button>
+</div>
+</div>${frontProjectRows()}</section>`;
+
+    }
+
+function frontCalendarHTML(){
+      const rows=filteredFrontRows(db.events).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
+
+      return `${detailToolsHTML()}<section class="detail-panel">
+<div class="section-head">
+<div>
+<h3>ปฏิทินงานกลุ่มสาระ</h3>
+<p class="muted">วันประชุม ส่งแผนการสอน นิเทศ กิจกรรมโรงเรียน และวันสำคัญ</p>
+</div>
+<div class="actions">${canWrite()?`<button class="primary" onclick="quickAddForModule('calendar')">เพิ่มงาน</button>`:""}<button class="secondary" onclick="exportCSV('events')">Export Excel</button>
+</div>
+</div>${rows.length?`<div class="calendar">${rows.slice(0,21).map(e=>`<div class="day">
+<strong>${thaiDate(e.date)}</strong>
+<br>
+<span class="tag">${e.type}</span>
+<p>${e.title}</p>
+<span class="muted">${e.time||""} ${teacherName(e.owner)}</span>
+</div>`).join("")}</div>
+<br>${genericTable("events",rows)}`:emptyActionHTML("calendar","ไม่พบงานปฏิทินตามแฟ้ม/ตัวกรองนี้")}</section>`;
+
+    }
+
+function exportCurrentFront(){
+      if(currentModule==="all")return exportCSV("documents");
+
+      if(currentModule==="personnel")return exportCSV("teachers");
+
+      if(currentModule==="project_tracking")return exportCSV("projects");
+
+      if(currentModule==="calendar")return exportCSV("events");
+
+      if(currentModule==="news")return exportCSV("news");
+
+      if(currentModule==="forum")return exportCSV("threads");
+
+      if(currentModule==="gallery")return exportCSV("albums");
+
+      if(currentModule==="certificates")return exportCSV("certificates");
+
+      if(currentModule==="supervision")return exportCSV("supervisions");
+
+      return exportCSV("documents",currentModule);
+
+    }
+    document.addEventListener("click",e=>{const fm=e.target.closest("[data-front-menu]");
+if(fm){currentModule=fm.dataset.frontMenu;
+frontQuery="";
+adminFilter="all";
+renderFront();
+window.scrollTo({top:0,behavior:"smooth"})}
+const at=e.target.closest("[data-admin-tab]");
+if(at){adminTab=at.dataset.adminTab;
+adminQuery="";
+adminFilter="all";
+currentTeacher="all";
+renderAdmin()}});
+
+    $("loginForm").addEventListener("submit",login);
+try{const rememberedUser=localStorage.getItem("social-stv-remember-user");
+if(rememberedUser){$("loginUser").value=rememberedUser;
+$("rememberLogin").checked=true}}catch(err){console.warn("remembered login skipped",err)}
+$("togglePassword").onclick=()=>{const pass=$("loginPass");
+pass.type=pass.type==="password"?"text":"password";
+$("togglePassword").textContent=pass.type==="password"?"👀":"ซ่อน"}
+$("logoutBtn").onclick=logout;
+$("logoutBtn2").onclick=logout;
+$("refreshBtn").onclick=manualRefreshData;
+$("refreshBtn2").onclick=manualRefreshData;
+$("adminOpenBtn").onclick=openAdmin;
+$("frontBackBtn").onclick=()=>{$("adminView").classList.add("hidden");
+$("frontView").classList.remove("hidden");
+renderFront()};
+$("frontSearch").oninput=e=>{frontQuery=e.target.value;
+renderDocs()};
+$("teacherFilter").onchange=e=>{currentTeacher=e.target.value;
+renderFront()};
+$("uploadBtn").onclick=openUpload;
+$("newFolderBtn").onclick=openFolder;
+$("profileBtn").onclick=openProfile;
+$("modalClose").onclick=closeModal;
+$("backupBtn").onclick=backup;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+$("welcomePopupClose").onclick=closeWelcomePopup;
+$("welcomePopup").addEventListener("click",e=>{if(e.target.id==="welcomePopup")closeWelcomePopup()});
+applyLoginBackground();
+restoreLastSession();
+
+    setInterval(()=>{const count=activeBanners().length;
+if(count>1){bannerIndex=(bannerIndex+1)%count;
+applyHeroBanner()}},5200);
+  </script>
+</body>
+</html>
